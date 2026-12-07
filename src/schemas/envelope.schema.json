@@ -6,7 +6,7 @@
   "$defs": {
     "transport_metadata": {
       "type": "object",
-      "description": "Transport-layer metadata for HTTP, MQTT, mesh, and direct-link delivery context (v0.8.3+)",
+      "description": "Transport-layer metadata for HTTP, MQTT, mesh, and direct-link delivery context (v0.9.0+)",
       "properties": {
         "protocol": {
           "type": "string",
