@@ -16,9 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - LoRa, painlessMesh, serial, and BLE transport identifiers, plus LoRa mesh bridging.
 
 ### Security
-- Updated the lockfile to resolve AJV's `fast-uri` dependency to 3.1.5, addressing published host-confusion and path-traversal advisories.
+- Updated the lockfile to resolve AJV's `fast-uri` dependency to 3.1.9, addressing the host-confusion advisories fixed in 3.1.6 (#78).
 
 ### Documentation and Release Tooling
+- CI no longer tests on Node 18 (end of life since April 2025); the test matrices now run Node 20 and 22.
 - Updated transport and release documentation for v0.8.3.
 - Fixed `release:prepare` changelog discovery and package-lock version synchronization.
 - Corrected npm repository metadata and export-condition ordering for package consumers.
