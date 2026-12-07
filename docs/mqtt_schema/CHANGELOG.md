@@ -1,6 +1,6 @@
 # MQTT Schema Artifacts Changelog
 
-## Unreleased (v0.8.3 - Shared Transport Contract)
+## 2026-12-07 (v0.9.0 - Shared Transport Contract)
 
 ### Fixed
 - Batch and compressed envelopes now validate `transport_metadata` through the envelope's shared, locally resolvable definition.
@@ -12,6 +12,12 @@
 ### Release Readiness
 - Updated integration and release documentation for the expanded transport contract.
 - Fixed release preparation changelog discovery and refreshed the dependency lockfile to eliminate known audit findings.
+
+### Security
+- `fast-uri` (via `ajv`) resolves to 3.1.9, past the 3.1.6 fix for the host-confusion advisories (#78).
+
+### Tooling
+- CI test matrices run Node 20 and 22; Node 18 (end of life) is no longer tested.
 
 **No breaking changes** - `transport_metadata` remains optional and existing protocol values are unchanged.
 

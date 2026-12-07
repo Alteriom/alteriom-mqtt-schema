@@ -4,8 +4,8 @@ Historical release documentation for @alteriom/mqtt-schema.
 
 ## Available Releases
 
-### v0.8.3 (Next Release Candidate)
-- **[V083_RELEASE_SUMMARY.md](./V083_RELEASE_SUMMARY.md)** - Shared transport validation and protocol coverage
+### v0.9.0 (Current Release)
+- **[V090_RELEASE_SUMMARY.md](./V090_RELEASE_SUMMARY.md)** - Shared transport validation and protocol coverage
 
 **Highlights**: Container transport validation, LoRa/painlessMesh/serial/BLE identifiers, standalone raw-schema compatibility
 
@@ -27,13 +27,13 @@ Historical release documentation for @alteriom/mqtt-schema.
 
 ## Next Release
 
-📍 **v0.8.3 release candidate** (August 2026)
+📍 **v0.9.0** (2026-12-07)
 
 See root documentation for current release:
 - **[CHANGELOG.md](../../CHANGELOG.md)** - Complete version history (redirect file)
 - **[docs/mqtt_schema/CHANGELOG.md](../mqtt_schema/CHANGELOG.md)** - Detailed changelog
 
-**v0.8.3 Highlights**:
+**v0.9.0 Highlights**:
 - ✅ Shared `transport_metadata` validation across standard and container envelopes
 - ✅ LoRa, painlessMesh, serial, and BLE transport identifiers
 - ✅ LoRa bridge and mesh-status parity
