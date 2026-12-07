@@ -1,11 +1,11 @@
-# v0.8.3 - Shared Transport Validation
+# v0.9.0 - Shared Transport Validation
 
-**Release target:** August 2026
-**Type:** Backward-compatible patch release
+**Release date:** 2026-12-07
+**Type:** Backward-compatible minor release (new transport enum values)
 
 ## Overview
 
-v0.8.3 makes the existing multi-protocol contract consistent across standard messages and transport containers. It also expands protocol identifiers for shipped Alteriom integrations without changing required fields or invalidating existing payloads.
+v0.9.0 makes the existing multi-protocol contract consistent across standard messages and transport containers. It also expands protocol identifiers for shipped Alteriom integrations without changing required fields or invalidating existing payloads.
 
 ## Changes
 
@@ -33,13 +33,13 @@ Malformed transport metadata that container validators previously ignored is now
 - 49 fixtures validated through both CJS and ESM builds (98 validations)
 - 37 JSON Schemas compiled successfully
 - 7 OTA manifest fixtures validated
-- Node.js 18, 20, and 22 CI coverage
+- Node.js 20 and 22 CI coverage
 - Lint, schema synchronization, release integrity, package build, bundle-size, and CodeQL checks
 - Zero known vulnerabilities reported by `npm audit`
 
 ## Registry Note
 
-At release preparation time, the public npm `latest` tag still points to v0.8.0 while the repository contains v0.8.1 and v0.8.2 history. Publishing v0.8.3 therefore also delivers the intervening compatibility and CONFIG_SET_RESPONSE updates documented in the changelogs.
+At release preparation time, the public npm `latest` tag still points to v0.8.0 while the repository contains v0.8.1 and v0.8.2 history. Publishing v0.9.0 therefore also delivers the intervening compatibility and CONFIG_SET_RESPONSE updates documented in the changelogs.
 
 ## Publish
 
