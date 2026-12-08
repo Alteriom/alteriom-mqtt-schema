@@ -36,6 +36,10 @@
 |--------|------|---------|-----------|
 | Command | `schemas/command.schema.json` | Device control commands | 400 |
 | Command Response | `schemas/command_response.schema.json` | Command execution results with correlation | 401 |
+| Config Set Response | `schemas/config_set_response.schema.json` | Device result of a config set command (v0.8.1+) | 403 |
+| Config Get Request | `schemas/config_get_request.schema.json` | Request a device's configuration (v0.10.0+) | 404 |
+| Config Get Response | `schemas/config_get_response.schema.json` | A device's current configuration (v0.10.0+) | 405 |
+| Config Set Command | `schemas/config_set_command.schema.json` | Change a device's configuration (v0.10.0+) | 406 |
 
 ## Mesh Networking Schemas (v0.5.0+)
 

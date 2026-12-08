@@ -101,6 +101,9 @@ Every message includes the base envelope. `message_type` is optional but recomme
 | 401 | `commandResponse` | Device response to a command |
 | 402 | `controlResponse` | Legacy control response |
 | 403 | `configSetResponse` | Device response to a configuration change |
+| 404 | `configGetRequest` | Request a device's configuration |
+| 405 | `configGetResponse` | A device's current configuration |
+| 406 | `configSetCommand` | Change a device's configuration |
 | 500 | `firmwareStatus` | OTA update progress |
 | 600 | `meshNodeList` | Mesh node list |
 | 601 | `meshTopology` | Mesh topology |

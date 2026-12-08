@@ -6,9 +6,15 @@
 - Classifier: `bridge` and `hybrid` payloads without `message_type` or `device_role` now use the unified device schemas.
 
 ### Added
+- `config_get_request.schema.json` (404), `config_get_response.schema.json` (405) and `config_set_command.schema.json` (406). Each requires its `message_type`.
+- Envelope `message_type` enum gains 404, 405, 406.
 - TypeScript type and guard for CONFIG_SET_RESPONSE (403).
 
-**No schema changes.**
+### Changed
+- `config_set_response.schema.json`: description now names CONFIG_SET_COMMAND as Type 406. No rule changes.
+- `mqtt_v1_bundle.json` lists every schema (it listed 13).
+
+**No breaking changes**: no existing rule is tightened; payloads valid in v0.9.0 stay valid.
 
 ## 2026-12-07 (v0.9.0 - Shared Transport Contract)
 

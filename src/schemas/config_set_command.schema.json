@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.alteriom.io/mqtt/v1/config_set_command.schema.json",
+  "title": "Config Set Command v1",
+  "description": "Command to change a device's configuration (Type 406). Answered by CONFIG_SET_RESPONSE (Type 403).",
+  "allOf": [{"$ref": "envelope.schema.json"}],
+  "type": "object",
+  "required": ["message_type", "command"],
+  "properties": {
+    "message_type": {
+      "const": 406,
+      "description": "Message type code for config set command (v0.10.0+)"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "Identifier echoed by the CONFIG_SET_RESPONSE (Type 403)"
+    },
+    "command": {
+      "type": "object",
+      "required": ["config"],
+      "properties": {
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "default": "all",
+          "description": "Configuration section to change (e.g., 'network', 'sensor', 'mqtt', or 'all')"
+        },
+        "config": {
+          "type": "object",
+          "description": "Configuration values to apply",
+          "additionalProperties": true
+        },
+        "validate_only": {
+          "type": "boolean",
+          "default": false,
+          "description": "Validate the values without applying them"
+        },
+        "create_backup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Back up the current configuration before applying"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

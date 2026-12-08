@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `classifyAndValidate()` now sends `bridge` and `hybrid` payloads without `message_type` or `device_role` to the unified device validators; they were classified as `sensorHeartbeat` and always failed.
 
 ### Added
+- Configuration messages with their own codes: `configGetRequest` (404), `configGetResponse` (405) and `configSetCommand` (406), with schemas, validators, types, guards and fixtures. The firmware currently sends these as 400–402, which the schema defines as command messages; it moves to the new codes next. 400–402 are unchanged.
 - `ConfigSetResponseMessage` type and `isConfigSetResponseMessage()` guard for message type 403; `classifyMessage()` recognises 403.
 
 ### Documentation

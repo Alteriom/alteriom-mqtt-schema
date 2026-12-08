@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.alteriom.io/mqtt/v1/config_set_response.schema.json",
   "title": "Config Set Response v1",
-  "description": "Response from device after a configuration set command (Type 403). Sent by firmware after applying CONFIG_SET_COMMAND (Type 402).",
+  "description": "Response from device after a configuration set command (Type 403). Sent by firmware after applying a CONFIG_SET_COMMAND (Type 406).",
   "allOf": [{"$ref": "envelope.schema.json"}],
   "type": "object",
   "properties": {
@@ -14,7 +14,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 128,
-      "description": "Matches correlation_id from original CONFIG_SET_COMMAND (Type 402)"
+      "description": "Matches correlation_id from the original CONFIG_SET_COMMAND (Type 406)"
     },
     "result": {
       "type": "object",

@@ -393,6 +393,59 @@ describe('Classification', () => {
     });
   });
 
+  describe('Configuration messages (404-406)', () => {
+    const base = {
+      schema_version: 1,
+      device_id: 'SN789',
+      device_type: 'sensor',
+      timestamp: '2026-12-07T12:00:00Z',
+      firmware_version: 'SN 2.4.1',
+    };
+
+    it('routes 404 to configGetRequest', () => {
+      const { kind, result } = classifyAndValidate({
+        ...base,
+        message_type: 404,
+        request: { sections: ['network'] },
+      });
+      expect(kind).toBe('configGetRequest');
+      expect(result.valid).toBe(true);
+    });
+
+    it('routes 405 to configGetResponse and requires configuration', () => {
+      const ok = classifyAndValidate({
+        ...base,
+        message_type: 405,
+        configuration: { network: { wifi_ssid: 'x' } },
+      });
+      expect(ok.kind).toBe('configGetResponse');
+      expect(ok.result.valid).toBe(true);
+      const missing = classifyAndValidate({ ...base, message_type: 405 });
+      expect(missing.result.valid).toBe(false);
+    });
+
+    it('routes 406 to configSetCommand and requires command.config', () => {
+      const ok = classifyAndValidate({
+        ...base,
+        message_type: 406,
+        command: { section: 'sensor', config: { read_interval_ms: 30000 } },
+      });
+      expect(ok.kind).toBe('configSetCommand');
+      expect(ok.result.valid).toBe(true);
+      const missing = classifyAndValidate({ ...base, message_type: 406, command: {} });
+      expect(missing.result.valid).toBe(false);
+    });
+
+    it('rejects a config get request with more than 10 sections', () => {
+      const { result } = classifyAndValidate({
+        ...base,
+        message_type: 404,
+        request: { sections: Array.from({ length: 11 }, (_, i) => `s${i}`) },
+      });
+      expect(result.valid).toBe(false);
+    });
+  });
+
   describe('MessageTypeCodes constants', () => {
     it('should have correct sensor type codes', () => {
       expect(MessageTypeCodes.SENSOR_DATA).toBe(200);

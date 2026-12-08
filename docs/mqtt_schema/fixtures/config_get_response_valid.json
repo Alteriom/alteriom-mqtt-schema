@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "message_type": 405,
+  "device_id": "SN789",
+  "device_type": "sensor",
+  "timestamp": "2026-12-07T12:00:01Z",
+  "firmware_version": "SN 2.4.1",
+  "correlation_id": "cfg-get-001",
+  "configuration": {
+    "network": {
+      "wifi_ssid": "alteriom-iot",
+      "mesh_prefix": "alteriom-mesh"
+    },
+    "mqtt": {
+      "broker_port": 1883,
+      "keepalive_s": 60
+    }
+  },
+  "metadata": {
+    "last_modified": "2026-12-01T08:30:00Z",
+    "backup_count": 2,
+    "is_configured": true
+  }
+}
