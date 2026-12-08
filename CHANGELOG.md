@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `classifyAndValidate()` now sends `bridge` and `hybrid` payloads without `message_type` or `device_role` to the unified device validators; they were classified as `sensorHeartbeat` and always failed.
+
+### Added
+- `ConfigSetResponseMessage` type and `isConfigSetResponseMessage()` guard for message type 403; `classifyMessage()` recognises 403.
+
+### Documentation
+- Rewrote the README around installing, validating, classifying and the message type table.
+
 ## [0.9.0] - 2026-12-07
 
 ### Fixed

@@ -508,6 +508,21 @@ export interface ControlResponseMessage extends BaseEnvelope {
   result?: unknown; // Arbitrary result shape
 }
 
+export interface ConfigSetResponseMessage extends BaseEnvelope {
+  message_type?: 403;
+  correlation_id?: string; // Matches the original config set command (1-128 chars)
+  result?: {
+    status?: 'ok' | 'partial' | 'error' | 'rejected';
+    section?: string; // Targeted configuration section (max 64 chars)
+    applied_config?: Record<string, unknown>;
+    requires_restart?: boolean;
+    backup_created?: boolean;
+    error_code?: string; // max 64 chars
+    error_message?: string; // max 256 chars
+    [k: string]: unknown;
+  };
+}
+
 export interface CommandMessage extends BaseEnvelope {
   firmware_version: string;
   event: 'command';
@@ -955,6 +970,7 @@ export type AnyMqttV1Message =
   | ControlResponseMessage
   | CommandMessage
   | CommandResponseMessage
+  | ConfigSetResponseMessage
   | MeshNodeListMessage
   | MeshTopologyMessage
   | MeshAlertMessage
@@ -1094,6 +1110,9 @@ export function isMeshAlertMessage(msg: any): msg is MeshAlertMessage {
   return msg && msg.schema_version === 1 && msg.device_type === 'gateway' && Array.isArray(msg.alerts);
 }
 
+export function isConfigSetResponseMessage(msg: any): msg is ConfigSetResponseMessage {
+  return msg && msg.schema_version === 1 && msg.message_type === 403;
+}
 export function isCommandMessage(msg: any): msg is CommandMessage {
   return msg && msg.schema_version === 1 && msg.event === 'command' && typeof msg.command === 'string';
 }
@@ -1170,6 +1189,7 @@ export function classifyMessage(msg: any): AnyMqttV1Message | null {
       case MessageTypeCodes.COMMAND: return isCommandMessage(msg) ? msg : null;
       case MessageTypeCodes.COMMAND_RESPONSE: return isCommandResponseMessage(msg) ? msg : null;
       case MessageTypeCodes.CONTROL_RESPONSE: return isControlResponseMessage(msg) ? msg : null;
+      case MessageTypeCodes.CONFIG_SET_RESPONSE: return isConfigSetResponseMessage(msg) ? msg : null;
       
       // Firmware & Mesh
       case MessageTypeCodes.FIRMWARE_STATUS: return isFirmwareStatusMessage(msg) ? msg : null;

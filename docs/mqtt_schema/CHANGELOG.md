@@ -1,5 +1,15 @@
 # MQTT Schema Artifacts Changelog
 
+## Unreleased
+
+### Fixed
+- Classifier: `bridge` and `hybrid` payloads without `message_type` or `device_role` now use the unified device schemas.
+
+### Added
+- TypeScript type and guard for CONFIG_SET_RESPONSE (403).
+
+**No schema changes.**
+
 ## 2026-12-07 (v0.9.0 - Shared Transport Contract)
 
 ### Fixed

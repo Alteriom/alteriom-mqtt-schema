@@ -314,8 +314,14 @@ export function classifyAndValidate(data: any): { kind?: ValidatorName; result: 
   if (data.mesh_network_id && data.metrics && typeof data.metrics.uptime_s === 'number')
     return { kind: 'meshMetrics', result: validators.meshMetrics(data) };
 
-  // Unified device heuristics (v0.8.0+) - prioritize if device_role is present
-  if (data.device_role && ['sensor', 'gateway', 'bridge', 'hybrid'].includes(data.device_type)) {
+  // Unified device heuristics (v0.8.0+) - prioritize if device_role is present.
+  // Bridge and hybrid devices only have unified schemas, so they take this path
+  // even without device_role; otherwise they fall through to sensorHeartbeat,
+  // which rejects their device_type.
+  if (
+    (data.device_role && ['sensor', 'gateway', 'bridge', 'hybrid'].includes(data.device_type)) ||
+    ['bridge', 'hybrid'].includes(data.device_type)
+  ) {
     if (data.metrics && typeof data.metrics.uptime_s === 'number')
       return { kind: 'deviceMetrics', result: validators.deviceMetrics(data) };
     if (data.capabilities || data.calibration_info || data.operational_info)

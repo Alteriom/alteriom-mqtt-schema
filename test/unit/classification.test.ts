@@ -359,6 +359,40 @@ describe('Classification', () => {
     });
   });
 
+  describe('Bridge and hybrid devices without device_role', () => {
+    const base = {
+      schema_version: 1,
+      device_id: 'BR001',
+      timestamp: '2026-12-07T12:00:00Z',
+      firmware_version: 'BR 1.0.0',
+    };
+
+    it('classifies bridge telemetry as deviceData', () => {
+      const { kind, result } = classifyAndValidate({
+        ...base,
+        device_type: 'bridge',
+        sensors: { temperature: { value: 21.5, unit: 'C' } },
+      });
+      expect(kind).toBe('deviceData');
+      expect(result.valid).toBe(true);
+    });
+
+    it('classifies hybrid status as deviceStatus', () => {
+      const { kind, result } = classifyAndValidate({
+        ...base,
+        device_type: 'hybrid',
+        status: 'online',
+      });
+      expect(kind).toBe('deviceStatus');
+      expect(result.valid).toBe(true);
+    });
+
+    it('still classifies a plain sensor heartbeat as sensorHeartbeat', () => {
+      const { kind } = classifyAndValidate({ ...base, device_type: 'sensor' });
+      expect(kind).toBe('sensorHeartbeat');
+    });
+  });
+
   describe('MessageTypeCodes constants', () => {
     it('should have correct sensor type codes', () => {
       expect(MessageTypeCodes.SENSOR_DATA).toBe(200);
