@@ -14,6 +14,7 @@ See: [mqtt_schema/README.md](mqtt_schema/README.md)
 
 ### `/releases/` - Historical Release Documentation
 Archive of release summaries from previous versions:
+- `V0100_RELEASE_SUMMARY.md` - v0.10.0 release notes
 - `V090_RELEASE_SUMMARY.md` - v0.9.0 release notes
 - `V081_RELEASE_SUMMARY.md` - v0.8.1 release notes
 - `V073_RELEASE_SUMMARY.md` - v0.7.3 release notes
@@ -66,10 +67,10 @@ Essential documentation maintained in the repository root:
 
 See [CHANGELOG.md](../CHANGELOG.md) (redirect) or [mqtt_schema/CHANGELOG.md](mqtt_schema/CHANGELOG.md) (detailed) for complete version history.
 
-**Current Release**: v0.9.0 (2026-12-07)
-- ✅ Shared transport validation for standard, batch, and compressed envelopes
-- ✅ LoRa, painlessMesh, serial, and BLE transport identifiers
-- ✅ 96 Vitest tests plus 98 CJS/ESM fixture validations
+**Current Release**: v0.10.0 (2026-12-08)
+- ✅ Configuration messages on codes 404–406
+- ✅ Bridge and hybrid classification fix
+- ✅ 157 Vitest tests plus 106 CJS/ESM fixture validations
 
 **Latest Repository Release**: v0.8.2 (March 2026)
 
