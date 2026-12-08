@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.alteriom.io/mqtt/v1/config_get_response.schema.json",
+  "title": "Config Get Response v1",
+  "description": "A device's current configuration (Type 405), sent in answer to CONFIG_GET_REQUEST (Type 404).",
+  "allOf": [{"$ref": "envelope.schema.json"}],
+  "type": "object",
+  "required": ["message_type", "configuration"],
+  "properties": {
+    "message_type": {
+      "const": 405,
+      "description": "Message type code for config get response (v0.10.0+)"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Matches correlation_id from the original CONFIG_GET_REQUEST (Type 404)"
+    },
+    "configuration": {
+      "type": "object",
+      "description": "Current configuration, one object per section (e.g., network, sensor, mqtt)",
+      "additionalProperties": {"type": "object"}
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Information about the stored configuration",
+      "properties": {
+        "last_modified": {"type": "string", "format": "date-time", "description": "When the configuration last changed"},
+        "backup_count": {"type": "integer", "minimum": 0, "description": "Number of stored configuration backups"},
+        "is_configured": {"type": "boolean", "description": "Whether the device has completed initial configuration"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

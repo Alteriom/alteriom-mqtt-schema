@@ -35,7 +35,10 @@ export const MessageTypeCodes = {
   COMMAND: 400,
   COMMAND_RESPONSE: 401,
   CONTROL_RESPONSE: 402,      // deprecated
-  CONFIG_SET_RESPONSE: 403,   // v0.8.1 - firmware response to CONFIG_SET_COMMAND (Type 402)
+  CONFIG_SET_RESPONSE: 403,   // v0.8.1 - firmware response to CONFIG_SET_COMMAND (Type 406)
+  CONFIG_GET_REQUEST: 404,    // v0.10.0 - request a device's configuration
+  CONFIG_GET_RESPONSE: 405,   // v0.10.0 - device's configuration, answers 404
+  CONFIG_SET_COMMAND: 406,    // v0.10.0 - change a device's configuration, answered by 403
   
   // Firmware Updates
   FIRMWARE_STATUS: 500,
@@ -508,6 +511,55 @@ export interface ControlResponseMessage extends BaseEnvelope {
   result?: unknown; // Arbitrary result shape
 }
 
+export interface ConfigSetResponseMessage extends BaseEnvelope {
+  message_type?: 403;
+  correlation_id?: string; // Matches the original config set command (1-128 chars)
+  result?: {
+    status?: 'ok' | 'partial' | 'error' | 'rejected';
+    section?: string; // Targeted configuration section (max 64 chars)
+    applied_config?: Record<string, unknown>;
+    requires_restart?: boolean;
+    backup_created?: boolean;
+    error_code?: string; // max 64 chars
+    error_message?: string; // max 256 chars
+    [k: string]: unknown;
+  };
+}
+
+export interface ConfigGetRequestMessage extends BaseEnvelope {
+  message_type: 404;
+  correlation_id?: string; // Echoed by the 405 response (1-128 chars)
+  request?: {
+    sections?: string[]; // At most 10; empty or absent means all sections
+    include_defaults?: boolean;
+    [k: string]: unknown;
+  };
+}
+
+export interface ConfigGetResponseMessage extends BaseEnvelope {
+  message_type: 405;
+  correlation_id?: string; // Matches the 404 request
+  configuration: Record<string, Record<string, unknown>>; // One object per section
+  metadata?: {
+    last_modified?: string; // ISO 8601
+    backup_count?: number;
+    is_configured?: boolean;
+    [k: string]: unknown;
+  };
+}
+
+export interface ConfigSetCommandMessage extends BaseEnvelope {
+  message_type: 406;
+  correlation_id?: string; // Echoed by the 403 response (1-128 chars)
+  command: {
+    section?: string; // Default 'all'
+    config: Record<string, unknown>;
+    validate_only?: boolean; // Default false
+    create_backup?: boolean; // Default true
+    [k: string]: unknown;
+  };
+}
+
 export interface CommandMessage extends BaseEnvelope {
   firmware_version: string;
   event: 'command';
@@ -955,6 +1007,10 @@ export type AnyMqttV1Message =
   | ControlResponseMessage
   | CommandMessage
   | CommandResponseMessage
+  | ConfigSetResponseMessage
+  | ConfigGetRequestMessage
+  | ConfigGetResponseMessage
+  | ConfigSetCommandMessage
   | MeshNodeListMessage
   | MeshTopologyMessage
   | MeshAlertMessage
@@ -1094,6 +1150,18 @@ export function isMeshAlertMessage(msg: any): msg is MeshAlertMessage {
   return msg && msg.schema_version === 1 && msg.device_type === 'gateway' && Array.isArray(msg.alerts);
 }
 
+export function isConfigSetResponseMessage(msg: any): msg is ConfigSetResponseMessage {
+  return msg && msg.schema_version === 1 && msg.message_type === 403;
+}
+export function isConfigGetRequestMessage(msg: any): msg is ConfigGetRequestMessage {
+  return msg && msg.schema_version === 1 && msg.message_type === 404;
+}
+export function isConfigGetResponseMessage(msg: any): msg is ConfigGetResponseMessage {
+  return msg && msg.schema_version === 1 && msg.message_type === 405 && typeof msg.configuration === 'object';
+}
+export function isConfigSetCommandMessage(msg: any): msg is ConfigSetCommandMessage {
+  return msg && msg.schema_version === 1 && msg.message_type === 406 && typeof msg.command === 'object';
+}
 export function isCommandMessage(msg: any): msg is CommandMessage {
   return msg && msg.schema_version === 1 && msg.event === 'command' && typeof msg.command === 'string';
 }
@@ -1170,6 +1238,10 @@ export function classifyMessage(msg: any): AnyMqttV1Message | null {
       case MessageTypeCodes.COMMAND: return isCommandMessage(msg) ? msg : null;
       case MessageTypeCodes.COMMAND_RESPONSE: return isCommandResponseMessage(msg) ? msg : null;
       case MessageTypeCodes.CONTROL_RESPONSE: return isControlResponseMessage(msg) ? msg : null;
+      case MessageTypeCodes.CONFIG_SET_RESPONSE: return isConfigSetResponseMessage(msg) ? msg : null;
+      case MessageTypeCodes.CONFIG_GET_REQUEST: return isConfigGetRequestMessage(msg) ? msg : null;
+      case MessageTypeCodes.CONFIG_GET_RESPONSE: return isConfigGetResponseMessage(msg) ? msg : null;
+      case MessageTypeCodes.CONFIG_SET_COMMAND: return isConfigSetCommandMessage(msg) ? msg : null;
       
       // Firmware & Mesh
       case MessageTypeCodes.FIRMWARE_STATUS: return isFirmwareStatusMessage(msg) ? msg : null;

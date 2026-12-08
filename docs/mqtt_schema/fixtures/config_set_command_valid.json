@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "message_type": 406,
+  "device_id": "SN789",
+  "device_type": "sensor",
+  "timestamp": "2026-12-07T12:05:00Z",
+  "firmware_version": "backend 1.0.0",
+  "correlation_id": "cfg-set-001",
+  "command": {
+    "section": "sensor",
+    "config": {
+      "read_interval_ms": 30000
+    },
+    "validate_only": false,
+    "create_backup": true
+  }
+}

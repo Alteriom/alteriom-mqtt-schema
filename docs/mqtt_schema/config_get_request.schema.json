@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.alteriom.io/mqtt/v1/config_get_request.schema.json",
+  "title": "Config Get Request v1",
+  "description": "Request for a device's current configuration (Type 404). Answered by CONFIG_GET_RESPONSE (Type 405).",
+  "allOf": [{"$ref": "envelope.schema.json"}],
+  "type": "object",
+  "required": ["message_type"],
+  "properties": {
+    "message_type": {
+      "const": 404,
+      "description": "Message type code for config get request (v0.10.0+)"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "Identifier echoed by the CONFIG_GET_RESPONSE (Type 405)"
+    },
+    "request": {
+      "type": "object",
+      "description": "What to return; absent or empty means every section",
+      "properties": {
+        "sections": {
+          "type": "array",
+          "description": "Configuration sections to return (e.g., 'network', 'sensor', 'mqtt'); empty means all",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 32}
+        },
+        "include_defaults": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to include values still at their defaults"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

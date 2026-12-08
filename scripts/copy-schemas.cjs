@@ -41,6 +41,9 @@ const copyList = [
   'command.schema.json',
   'command_response.schema.json',
   'config_set_response.schema.json', // v0.8.1
+  'config_get_request.schema.json',  // v0.10.0
+  'config_get_response.schema.json', // v0.10.0
+  'config_set_command.schema.json',  // v0.10.0
   // Mesh Network
   'mesh_node_list.schema.json',
   'mesh_topology.schema.json',

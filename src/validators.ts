@@ -27,6 +27,9 @@ import {
   command_schema,
   command_response_schema,
   config_set_response_schema,
+  config_get_request_schema,
+  config_get_response_schema,
+  config_set_command_schema,
   // Mesh Network
   mesh_node_list_schema,
   mesh_topology_schema,
@@ -72,6 +75,9 @@ const controlResponse = control_response_schema as any;
 const command = command_schema as any;
 const commandResponse = command_response_schema as any;
 const configSetResponse = config_set_response_schema as any;
+const configGetRequest = config_get_request_schema as any;
+const configGetResponse = config_get_response_schema as any;
+const configSetCommand = config_set_command_schema as any;
 // Mesh Network
 const meshNodeList = mesh_node_list_schema as any;
 const meshTopology = mesh_topology_schema as any;
@@ -147,6 +153,9 @@ const controlResponseValidate = ajv.compile(controlResponse);
 const commandValidate = ajv.compile(command);
 const commandResponseValidate = ajv.compile(commandResponse);
 const configSetResponseValidate = ajv.compile(configSetResponse);
+const configGetRequestValidate = ajv.compile(configGetRequest);
+const configGetResponseValidate = ajv.compile(configGetResponse);
+const configSetCommandValidate = ajv.compile(configSetCommand);
 // Mesh Network Validators
 const meshNodeListValidate = ajv.compile(meshNodeList);
 const meshTopologyValidate = ajv.compile(meshTopology);
@@ -190,6 +199,9 @@ export const validators = {
   command: (d: unknown) => toResult(commandValidate, d),
   commandResponse: (d: unknown) => toResult(commandResponseValidate, d),
   configSetResponse: (d: unknown) => toResult(configSetResponseValidate, d),
+  configGetRequest: (d: unknown) => toResult(configGetRequestValidate, d),
+  configGetResponse: (d: unknown) => toResult(configGetResponseValidate, d),
+  configSetCommand: (d: unknown) => toResult(configSetCommandValidate, d),
   // Mesh Network Validators
   meshNodeList: (d: unknown) => toResult(meshNodeListValidate, d),
   meshTopology: (d: unknown) => toResult(meshTopologyValidate, d),
@@ -246,6 +258,9 @@ const MESSAGE_TYPE_MAP: Record<number, ValidatorName> = {
   401: 'commandResponse',
   402: 'controlResponse',
   403: 'configSetResponse', // v0.8.1 - CONFIG_SET_RESPONSE from firmware
+  404: 'configGetRequest', // v0.10.0 - CONFIG_GET_REQUEST to firmware
+  405: 'configGetResponse', // v0.10.0 - CONFIG_GET_RESPONSE from firmware
+  406: 'configSetCommand', // v0.10.0 - CONFIG_SET_COMMAND to firmware
   // Firmware Updates
   500: 'firmwareStatus',
   // Mesh Network
@@ -314,8 +329,14 @@ export function classifyAndValidate(data: any): { kind?: ValidatorName; result: 
   if (data.mesh_network_id && data.metrics && typeof data.metrics.uptime_s === 'number')
     return { kind: 'meshMetrics', result: validators.meshMetrics(data) };
 
-  // Unified device heuristics (v0.8.0+) - prioritize if device_role is present
-  if (data.device_role && ['sensor', 'gateway', 'bridge', 'hybrid'].includes(data.device_type)) {
+  // Unified device heuristics (v0.8.0+) - prioritize if device_role is present.
+  // Bridge and hybrid devices only have unified schemas, so they take this path
+  // even without device_role; otherwise they fall through to sensorHeartbeat,
+  // which rejects their device_type.
+  if (
+    (data.device_role && ['sensor', 'gateway', 'bridge', 'hybrid'].includes(data.device_type)) ||
+    ['bridge', 'hybrid'].includes(data.device_type)
+  ) {
     if (data.metrics && typeof data.metrics.uptime_s === 'number')
       return { kind: 'deviceMetrics', result: validators.deviceMetrics(data) };
     if (data.capabilities || data.calibration_info || data.operational_info)
