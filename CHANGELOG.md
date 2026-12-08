@@ -9,12 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-08
+
 ### Fixed
 - `classifyAndValidate()` now sends `bridge` and `hybrid` payloads without `message_type` or `device_role` to the unified device validators; they were classified as `sensorHeartbeat` and always failed.
 
 ### Added
 - Configuration messages with their own codes: `configGetRequest` (404), `configGetResponse` (405) and `configSetCommand` (406), with schemas, validators, types, guards and fixtures. The firmware currently sends these as 400–402, which the schema defines as command messages; it moves to the new codes next. 400–402 are unchanged.
 - `ConfigSetResponseMessage` type and `isConfigSetResponseMessage()` guard for message type 403; `classifyMessage()` recognises 403.
+
+### Security
+- Cleared the remaining development-dependency advisories (cross-spawn critical; brace-expansion, js-yaml, figlet high; glob, minimatch, @humanfs/node moderate) with `npm audit fix` and rimraf 6. `npm audit` reports 0. The published package's runtime dependencies are unchanged.
+
+### Testing
+- Every schema must compile under Ajv strict mode, the v1 bundle must list every schema, every envelope code must have a validator, and 14 invalid payloads must be rejected.
 
 ### Documentation
 - Rewrote the README around installing, validating, classifying and the message type table.
@@ -230,6 +238,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Type | Key Features |
 |---------|------|------|--------------|
+| 0.10.0 | 2026-12-08 | Minor | Config messages 404–406, bridge/hybrid classification fix, README rewrite |
 | 0.9.0 | 2026-12-07 | Minor | Shared transport validation, new transport identifiers, fast-uri security fix |
 | 0.8.2 | 2026-03-28 | Patch | CONFIG_SET_RESPONSE (403), three-way alignment |
 | 0.8.1 | 2025-11-11 | Patch | PainlessMesh v1.8.2 compatibility |

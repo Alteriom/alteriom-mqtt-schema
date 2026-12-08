@@ -1,6 +1,6 @@
 # MQTT Schema Artifacts Changelog
 
-## Unreleased
+## 2026-12-08 (v0.10.0 - Configuration Messages)
 
 ### Fixed
 - Classifier: `bridge` and `hybrid` payloads without `message_type` or `device_role` now use the unified device schemas.

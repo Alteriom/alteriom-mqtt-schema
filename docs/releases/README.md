@@ -4,7 +4,12 @@ Historical release documentation for @alteriom/mqtt-schema.
 
 ## Available Releases
 
-### v0.9.0 (Current Release)
+### v0.10.0 (Current Release)
+- **[V0100_RELEASE_SUMMARY.md](./V0100_RELEASE_SUMMARY.md)** - Configuration messages and classifier fix
+
+**Highlights**: Config get/set on codes 404–406, bridge/hybrid classification, strict schema tests
+
+### v0.9.0
 - **[V090_RELEASE_SUMMARY.md](./V090_RELEASE_SUMMARY.md)** - Shared transport validation and protocol coverage
 
 **Highlights**: Container transport validation, LoRa/painlessMesh/serial/BLE identifiers, standalone raw-schema compatibility
@@ -27,11 +32,16 @@ Historical release documentation for @alteriom/mqtt-schema.
 
 ## Next Release
 
-📍 **v0.9.0** (2026-12-07)
+📍 **v0.10.0** (2026-12-08)
 
 See root documentation for current release:
 - **[CHANGELOG.md](../../CHANGELOG.md)** - Complete version history (redirect file)
 - **[docs/mqtt_schema/CHANGELOG.md](../mqtt_schema/CHANGELOG.md)** - Detailed changelog
+
+**v0.10.0 Highlights**:
+- ✅ `configGetRequest` (404), `configGetResponse` (405), `configSetCommand` (406)
+- ✅ Bridge and hybrid payloads classify to the unified device schemas
+- ✅ Strict-mode compile and negative tests for every schema
 
 **v0.9.0 Highlights**:
 - ✅ Shared `transport_metadata` validation across standard and container envelopes
