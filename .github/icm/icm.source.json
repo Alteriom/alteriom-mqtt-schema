@@ -481,13 +481,13 @@
     },
     {
       "id": "shared-architecture.md",
-      "revision": 1,
+      "revision": 2,
       "kind": "fact",
       "layer": "L3",
       "state": "accepted",
       "project_id": "alteriom-mqtt-schema",
-      "verified_at": "2026-10-15",
-      "review_after": "2027-01-13",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-03-09",
       "files": [
         ".github/icm/_shared/architecture.md"
       ],
@@ -495,74 +495,104 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".gitignore",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "DEVELOPMENT.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "docs/mqtt_schema/provisioning/claim_code_vectors.json",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "docs/mqtt_schema/topics.json",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "package.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "schemas/topics.json",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/check-schema-sync.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/copy-schemas.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/post-esm.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "src/generated/types.ts",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/index.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "src/schema_data.ts",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "src/topics.ts",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/types.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/validators.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "tsconfig.esm.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "tsconfig.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "types/ota-manifest.d.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         }
       ]
     },
     {
       "id": "shared-build-and-test.md",
-      "revision": 1,
+      "revision": 2,
       "kind": "fact",
       "layer": "L3",
       "state": "accepted",
       "project_id": "alteriom-mqtt-schema",
-      "verified_at": "2026-10-15",
-      "review_after": "2027-01-13",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-03-09",
       "files": [
         ".github/icm/_shared/build-and-test.md"
       ],
@@ -570,139 +600,144 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/icm-check.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/metadata-compliance.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/mqtt-schema-release.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/pr-validation.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/schema-verify.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/validate-ota-manifest.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/wiki-sync.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".prettierignore",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".prettierrc.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "PUBLISH_CHECKLIST.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "README.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "TESTING.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "eslint.config.mjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "package.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/copy-schemas.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/generate-wiki.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/validate-ota-manifest.js",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/verify_all.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "src/schema_data.ts",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/validators.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/integration/http-transport.test.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/unit/classification.test.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/unit/transport-schema-coverage.test.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/unit/validators.test.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/validate-fixtures.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "vitest.config.mts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         }
       ]
     },
     {
       "id": "shared-documents.md",
-      "revision": 1,
+      "revision": 2,
       "kind": "fact",
       "layer": "L3",
       "state": "accepted",
       "project_id": "alteriom-mqtt-schema",
-      "verified_at": "2026-10-15",
-      "review_after": "2027-01-13",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-03-09",
       "files": [
         ".github/icm/_shared/documents.md"
       ],
@@ -710,134 +745,134 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/mqtt-schema-release.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "CONTRIBUTING.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "DEVELOPMENT.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "PUBLISH_CHECKLIST.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "README.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "SECURITY.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "TESTING.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "V080_BREAKING_CHANGES.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/HTTP_TRANSPORT_GUIDE.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/OTA_MANIFEST.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/PAINLESSMESH_INTEGRATION.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/SCHEMA_COVERAGE_AND_EXTENSIBILITY.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/SCHEMA_EXTENSIBILITY_GUIDE.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/SCHEMA_MAP.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/envelope.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/mesh_bridge.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/ota/ota-manifest.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/validation_rules.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "eslint.config.mjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "package.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/copy-schemas.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/validators.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "tsconfig.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "vitest.config.mts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         }
       ]
     },
     {
       "id": "shared-gotchas.md",
-      "revision": 1,
+      "revision": 2,
       "kind": "fact",
       "layer": "L3",
       "state": "accepted",
       "project_id": "alteriom-mqtt-schema",
-      "verified_at": "2026-10-15",
-      "review_after": "2027-01-13",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-03-09",
       "files": [
         ".github/icm/_shared/gotchas.md"
       ],
@@ -845,49 +880,49 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/dependabot.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/pr-validation.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/schema-verify.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/mqtt_v1_bundle.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "package.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/check-schema-sync.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/copy-schemas.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         }
       ]
     },
     {
       "id": "shared-release.md",
-      "revision": 1,
+      "revision": 2,
       "kind": "fact",
       "layer": "L3",
       "state": "accepted",
       "project_id": "alteriom-mqtt-schema",
-      "verified_at": "2026-10-15",
-      "review_after": "2027-01-13",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-03-09",
       "files": [
         ".github/icm/_shared/release.md"
       ],
@@ -895,64 +930,64 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/mqtt-schema-create-release.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/mqtt-schema-publish-manual.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": ".github/workflows/mqtt-schema-release.yml",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "CHANGELOG.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "PUBLISH_CHECKLIST.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "README.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/CHANGELOG.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "package.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/check-release-integrity.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/release-prepare.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         }
       ]
     },
     {
       "id": "shared-schema-rules.md",
-      "revision": 1,
+      "revision": 2,
       "kind": "fact",
       "layer": "L3",
       "state": "accepted",
       "project_id": "alteriom-mqtt-schema",
-      "verified_at": "2026-10-15",
-      "review_after": "2027-01-13",
+      "verified_at": "2026-12-09",
+      "review_after": "2027-03-09",
       "files": [
         ".github/icm/_shared/schema-rules.md"
       ],
@@ -960,102 +995,112 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "CONTRIBUTING.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "DEVELOPMENT.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "PUBLISH_CHECKLIST.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "V080_BREAKING_CHANGES.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/HTTP_TRANSPORT_GUIDE.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/OTA_MANIFEST.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/SCHEMA_EXTENSIBILITY_GUIDE.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/SCHEMA_MAP.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/envelope.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/firmware_status.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/ota/ota-manifest.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/sensor_data.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/sensor_heartbeat.schema.json",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "docs/mqtt_schema/topics.json",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/types.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "docs/mqtt_schema/validation_rules.md",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/copy-schemas.cjs",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/validators.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/unit/classification.test.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
+        },
+        {
+          "repo": "Alteriom/alteriom-mqtt-schema",
+          "path": "test/unit/topics.test.ts",
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "test/unit/transport-schema-coverage.test.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "types/ota-manifest.d.ts",
-          "commit": "e5f0862bf733f7847ce67b653b66ab23468e071b"
+          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         }
       ]
     }
