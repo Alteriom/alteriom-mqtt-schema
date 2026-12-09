@@ -14,6 +14,7 @@ See: [mqtt_schema/README.md](mqtt_schema/README.md)
 
 ### `/releases/` - Historical Release Documentation
 Archive of release summaries from previous versions:
+- `V0110_RELEASE_SUMMARY.md` - v0.11.0 release notes
 - `V0100_RELEASE_SUMMARY.md` - v0.10.0 release notes
 - `V090_RELEASE_SUMMARY.md` - v0.9.0 release notes
 - `V081_RELEASE_SUMMARY.md` - v0.8.1 release notes
@@ -67,10 +68,10 @@ Essential documentation maintained in the repository root:
 
 See [CHANGELOG.md](../CHANGELOG.md) (redirect) or [mqtt_schema/CHANGELOG.md](mqtt_schema/CHANGELOG.md) (detailed) for complete version history.
 
-**Current Release**: v0.10.0 (2026-12-08)
-- ✅ Configuration messages on codes 404–406
-- ✅ Bridge and hybrid classification fix
-- ✅ 157 Vitest tests plus 106 CJS/ESM fixture validations
+**Current Release**: v0.11.0 (2026-12-09)
+- ✅ Topic contract and topic helpers
+- ✅ Claim code test vectors, downlink envelope
+- ✅ 266 Vitest tests plus 112 CJS/ESM fixture validations
 
 **Latest Repository Release**: v0.8.2 (March 2026)
 

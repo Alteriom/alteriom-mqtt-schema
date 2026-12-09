@@ -4,7 +4,12 @@ Historical release documentation for @alteriom/mqtt-schema.
 
 ## Available Releases
 
-### v0.10.0 (Current Release)
+### v0.11.0 (Current Release)
+- **[V0110_RELEASE_SUMMARY.md](./V0110_RELEASE_SUMMARY.md)** - Topic contract, downlink envelope and claim code vectors
+
+**Highlights**: Per-device topics under `alteriom/v1/d/<device>/`, topic helpers, claim code test vectors
+
+### v0.10.0
 - **[V0100_RELEASE_SUMMARY.md](./V0100_RELEASE_SUMMARY.md)** - Configuration messages and classifier fix
 
 **Highlights**: Config get/set on codes 404–406, bridge/hybrid classification, strict schema tests
@@ -32,11 +37,16 @@ Historical release documentation for @alteriom/mqtt-schema.
 
 ## Next Release
 
-📍 **v0.10.0** (2026-12-08)
+📍 **v0.11.0** (2026-12-09)
 
 See root documentation for current release:
 - **[CHANGELOG.md](../../CHANGELOG.md)** - Complete version history (redirect file)
 - **[docs/mqtt_schema/CHANGELOG.md](../mqtt_schema/CHANGELOG.md)** - Detailed changelog
+
+**v0.11.0 Highlights**:
+- ✅ Topic contract (`schemas/topics.json`) and the helpers `buildTopic`, `parseTopic`, `checkTopic`
+- ✅ Claim code test vectors for firmware and backend
+- ✅ Downlink envelope: commands no longer require `firmware_version`
 
 **v0.10.0 Highlights**:
 - ✅ `configGetRequest` (404), `configGetResponse` (405), `configSetCommand` (406)
