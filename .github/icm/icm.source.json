@@ -519,11 +519,6 @@
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
-          "path": "schemas/topics.json",
-          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
-        },
-        {
-          "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/check-schema-sync.cjs",
           "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
@@ -539,17 +534,7 @@
         },
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
-          "path": "src/generated/types.ts",
-          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
-        },
-        {
-          "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "src/index.ts",
-          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
-        },
-        {
-          "repo": "Alteriom/alteriom-mqtt-schema",
-          "path": "src/schema_data.ts",
           "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
@@ -685,11 +670,6 @@
         {
           "repo": "Alteriom/alteriom-mqtt-schema",
           "path": "scripts/verify_all.cjs",
-          "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
-        },
-        {
-          "repo": "Alteriom/alteriom-mqtt-schema",
-          "path": "src/schema_data.ts",
           "commit": "59a645db34a89bd311d5b8ae3ec0d474acdee344"
         },
         {
