@@ -1,0 +1,135 @@
+{
+  "$comment": "Claim code test vectors. Firmware and backend must both produce every code below. Rules in validation_rules.md, \"Claim Code\".",
+  "contract": "alteriom-claim-code",
+  "contract_version": 1,
+  "algorithm": {
+    "mac": "HMAC-SHA256",
+    "key": "the 32-byte device secret",
+    "message": "ASCII \"alteriom-claim-v1\" followed by the epoch as a 4-byte big-endian unsigned integer",
+    "code": "the first 40 bits of the MAC, as 8 Crockford Base32 characters, most significant first",
+    "alphabet": "0123456789ABCDEFGHJKMNPQRSTVWXYZ",
+    "display": "XXXX-XXXX"
+  },
+  "vectors": [
+    {
+      "name": "zeros-epoch-0",
+      "secret_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "epoch": 0,
+      "code": "Y37F41CR",
+      "display": "Y37F-41CR"
+    },
+    {
+      "name": "zeros-epoch-1",
+      "secret_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "epoch": 1,
+      "code": "931B8MAV",
+      "display": "931B-8MAV"
+    },
+    {
+      "name": "ones-epoch-0",
+      "secret_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "epoch": 0,
+      "code": "0B4PFPNS",
+      "display": "0B4P-FPNS"
+    },
+    {
+      "name": "ones-epoch-1",
+      "secret_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "epoch": 1,
+      "code": "G3R64D83",
+      "display": "G3R6-4D83"
+    },
+    {
+      "name": "sequence-epoch-0",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 0,
+      "code": "VQCM3DPF",
+      "display": "VQCM-3DPF"
+    },
+    {
+      "name": "sequence-epoch-1",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "epoch": 1,
+      "code": "HFVMQC9S",
+      "display": "HFVM-QC9S"
+    },
+    {
+      "name": "sample-epoch-0",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 0,
+      "code": "RT4KGGZ3",
+      "display": "RT4K-GGZ3"
+    },
+    {
+      "name": "sample-epoch-1",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 1,
+      "code": "NJ97APMY",
+      "display": "NJ97-APMY"
+    },
+    {
+      "name": "sample-epoch-2",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 2,
+      "code": "G5VY6X8D",
+      "display": "G5VY-6X8D"
+    },
+    {
+      "name": "sample-epoch-255",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 255,
+      "code": "HS3YX2KA",
+      "display": "HS3Y-X2KA"
+    },
+    {
+      "name": "sample-epoch-256",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 256,
+      "code": "NJ1WBQRE",
+      "display": "NJ1W-BQRE"
+    },
+    {
+      "name": "sample-epoch-65536",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 65536,
+      "code": "GEEY3J4A",
+      "display": "GEEY-3J4A"
+    },
+    {
+      "name": "sample-epoch-4294967295",
+      "secret_hex": "f2fd518fa93532d6ccbbbe933c470e048345b96ffb80a287a7870eab03344b64",
+      "epoch": 4294967295,
+      "code": "V271A7PZ",
+      "display": "V271-A7PZ"
+    }
+  ],
+  "normalization": {
+    "rule": "Before comparing, a typed code is upper-cased, has spaces and hyphens removed, and has I and L read as 1 and O read as 0. U is not in the alphabet and is rejected.",
+    "accepted": [
+      {
+        "typed": "Y37F-41CR",
+        "code": "Y37F41CR"
+      },
+      {
+        "typed": "y37f41cr",
+        "code": "Y37F41CR"
+      },
+      {
+        "typed": " y37f - 41CR ",
+        "code": "Y37F41CR"
+      },
+      {
+        "typed": "OIL0-1l1o",
+        "code": "01101110"
+      }
+    ],
+    "rejected": [
+      "",
+      "ABCD-EFG",
+      "ABCD-EFGHJ",
+      "UUUU-UUUU",
+      "ABCD_EFGH",
+      "ABCD-EFG!"
+    ]
+  }
+}

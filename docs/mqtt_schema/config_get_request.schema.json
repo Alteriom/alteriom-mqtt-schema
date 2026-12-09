@@ -3,7 +3,7 @@
   "$id": "https://schemas.alteriom.io/mqtt/v1/config_get_request.schema.json",
   "title": "Config Get Request v1",
   "description": "Request for a device's current configuration (Type 404). Answered by CONFIG_GET_RESPONSE (Type 405).",
-  "allOf": [{"$ref": "envelope.schema.json"}],
+  "allOf": [{"$ref": "envelope.schema.json#/$defs/downlink_envelope"}],
   "type": "object",
   "required": ["message_type"],
   "properties": {

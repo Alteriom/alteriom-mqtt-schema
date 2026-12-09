@@ -1,16 +1,16 @@
 ---
-verified_at: 2026-10-15
-verified_commit: e5f0862bf733f7847ce67b653b66ab23468e071b
+verified_at: 2026-12-09
+verified_commit: 59a645db34a89bd311d5b8ae3ec0d474acdee344
 ---
 
 # Build and test — the commands, and what CI runs
 
 ## Locally
 
-- `npm ci`, then `npm run build` before anything else. Its `prebuild` (`package.json:95`) cleans and runs `scripts/copy-schemas.cjs`, which generates `src/schema_data.ts`; without it `src/validators.ts` does not compile and every test fails. `npm run build:cjs` or `build:esm` alone skip `prebuild`.
-- `npm test` (`package.json:105`) runs vitest (`vitest.config.mts`; `test/unit/`, `test/integration/`), then `test/validate-fixtures.cjs`, which classifies and validates every `docs/mqtt_schema/fixtures/*.json` through `dist/cjs` and `dist/esm`: every fixture there must be valid, so it needs the build.
-- `npm run verify` (`package.json:117`) is schema sync, the changelog check and the tests; `npm run verify:all` (`scripts/verify_all.cjs`) compiles every schema in `schemas/`, checks `$id`s and local `$ref`s and runs the OTA manifests; `npm run test:ota` (`scripts/validate-ota-manifest.js`) validates `test/artifacts/ota/`.
-- `npm run lint` and `npm run format:check` cover `src/` only (`package.json:101`, `package.json:104`; `eslint.config.mjs`, `.prettierrc.json`); `.prettierignore` excludes all JSON and Markdown.
+- `npm ci`, then `npm run build` before anything else. Its `prebuild` (`package.json:104`) cleans and runs `scripts/copy-schemas.cjs`, which generates `src/schema_data.ts`; without it `src/validators.ts` does not compile and every test fails. `npm run build:cjs` or `build:esm` alone skip `prebuild`.
+- `npm test` (`package.json:114`) runs vitest (`vitest.config.mts`; `test/unit/`, `test/integration/`), then `test/validate-fixtures.cjs`, which classifies and validates every `docs/mqtt_schema/fixtures/*.json` through `dist/cjs` and `dist/esm`: every fixture there must be valid, so it needs the build.
+- `npm run verify` (`package.json:126`) is schema sync, the changelog check and the tests; `npm run verify:all` (`scripts/verify_all.cjs`) compiles every schema in `schemas/`, checks `$id`s and local `$ref`s and runs the OTA manifests; `npm run test:ota` (`scripts/validate-ota-manifest.js`) validates `test/artifacts/ota/`.
+- `npm run lint` and `npm run format:check` cover `src/` only (`package.json:110`, `package.json:113`; `eslint.config.mjs`, `.prettierrc.json`); `.prettierignore` excludes all JSON and Markdown.
 
 ## Where a test belongs
 

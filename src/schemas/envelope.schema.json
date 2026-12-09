@@ -80,6 +80,24 @@
         }
       },
       "additionalProperties": true
+    },
+    "downlink_envelope": {
+      "type": "object",
+      "description": "Envelope of a message sent to a device (codes 400, 404, 406) (v0.11.0+). The same fields as the base envelope, but firmware_version is optional because the sender is not a device. device_id and device_type name the device the message is for.",
+      "required": ["schema_version", "device_id", "device_type", "timestamp"],
+      "properties": {
+        "schema_version": {"$ref": "#/properties/schema_version"},
+        "message_type": {"$ref": "#/properties/message_type"},
+        "device_id": {"$ref": "#/properties/device_id"},
+        "device_type": {"$ref": "#/properties/device_type"},
+        "timestamp": {"$ref": "#/properties/timestamp"},
+        "firmware_version": {"$ref": "#/properties/firmware_version"},
+        "hardware_version": {"$ref": "#/properties/hardware_version"},
+        "location": {"$ref": "#/properties/location"},
+        "environment": {"$ref": "#/properties/environment"},
+        "transport_metadata": {"$ref": "#/$defs/transport_metadata"}
+      },
+      "additionalProperties": true
     }
   },
   "required": ["schema_version", "device_id", "device_type", "timestamp", "firmware_version"],

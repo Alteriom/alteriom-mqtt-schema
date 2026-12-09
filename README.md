@@ -124,7 +124,7 @@ Every message includes the base envelope. `message_type` is optional but recomme
 
 ## The envelope
 
-Required on every message except heartbeats (201) and the batch and compressed containers (800, 810):
+Required on every message a device sends, except heartbeats (201) and the batch and compressed containers (800, 810):
 
 | Field | Rule |
 |---|---|
@@ -134,11 +134,51 @@ Required on every message except heartbeats (201) and the batch and compressed c
 | `timestamp` | ISO 8601 date-time with a time zone |
 | `firmware_version` | 1 to 40 characters |
 
+Messages sent to a device (400, 404, 406) may omit `firmware_version`, since the sender is not a device; there `device_id` and `device_type` name the device the message is for.
+
 Optional: `message_type`, `hardware_version`, `location` (latitude, longitude, altitude, accuracy, zone), `environment` (deployment type, power source) and `transport_metadata`.
 
 `transport_metadata` records how a message travelled: `protocol` (`mqtt`, `http`, `https`, `lora`, `painlessmesh`, `serial`, `ble`), a `correlation_id`, and HTTP or MQTT details. Never put credentials in `transport_metadata.http.headers`. See the [HTTP transport guide](docs/HTTP_TRANSPORT_GUIDE.md).
 
 Schemas allow properties they don't define, so a newer producer can add optional fields without breaking older consumers. The full rules, including ranges and forbidden alias keys, are in [validation_rules.md](docs/mqtt_schema/validation_rules.md).
+
+## Topics
+
+The topic layout is part of the contract. It is data, `schemas/topics.json`, with helpers around it:
+
+```
+alteriom/v1/d/<device>/up/<channel>                  device to backend
+alteriom/v1/d/<device>/down/<channel>                backend to device
+alteriom/v1/d/<gateway>/node/<sensor>/up/<channel>   a mesh sensor, relayed by its gateway
+```
+
+```ts
+import { buildTopic, parseTopic, checkTopic, channelForCode } from '@alteriom/mqtt-schema';
+
+buildTopic({ device: 'ALT-441D64F804A0', direction: 'up', channel: 'data' });
+// 'alteriom/v1/d/ALT-441D64F804A0/up/data'
+
+channelForCode(406); // { direction: 'down', channel: 'cmd' }
+
+const check = checkTopic(topic, payload);
+if (!check.ok) drop(check.reason); // 'device_mismatch', 'wrong_channel', ...
+```
+
+| Direction | Channel | Codes |
+|---|---|---|
+| up | `status` | 103, 202, 304 |
+| up | `info` | 104, 203, 305 |
+| up | `data` | 101, 200, 302 |
+| up | `heartbeat` | 102, 201, 303 |
+| up | `metrics` | 105, 204, 306 |
+| up | `resp` | 401, 403, 405 |
+| up | `fw` | 500 |
+| up | `mesh` | 600 to 605, 610 to 614 (not on a `node` branch) |
+| down | `cmd` | 400, 404, 406 |
+
+`checkTopic` is where a consumer learns who is speaking: the first ID in the topic is the device the broker authenticated, and the payload's `device_id` must agree with it. It requires `message_type`, and the code must belong to the channel. It does not validate the payload; call `classifyAndValidate` as well. Firmware and non-JavaScript services read `schemas/topics.json` directly.
+
+`schemas/provisioning/claim_code_vectors.json` holds the test vectors for the device claim code, for the firmware and the backend to prove their implementations against. The rules for both are in [validation_rules.md](docs/mqtt_schema/validation_rules.md).
 
 ## Raw schemas and the OTA manifest
 
@@ -166,6 +206,7 @@ See [docs/OTA_MANIFEST.md](docs/OTA_MANIFEST.md) for the rich and minimal manife
 | `classifyAndValidate(data)` | Picks the validator, validates, returns `{ kind, result }` |
 | `ValidatorName` | Union of the validator names |
 | `MessageTypeCodes`, `LEGACY_CODE_MAP` | Code table and legacy code translation |
+| `buildTopic`, `parseTopic`, `channelForCode`, `checkTopic`, `deviceSubscriptions`, `topicContract` | The topic contract (also at `@alteriom/mqtt-schema/topics`) |
 | `*Message` interfaces, `AnyMqttV1Message` | Message types |
 | `is*Message(msg)` | Shape-only type guards |
 

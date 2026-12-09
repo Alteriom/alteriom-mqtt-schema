@@ -1,0 +1,35 @@
+{
+  "$comment": "Alteriom MQTT topic contract v1. The single source for topic strings: the firmware generates a header from this file, the backend reads it, and src/topics.ts wraps it. Rules in validation_rules.md, 'Topic Contract'.",
+  "contract": "alteriom-mqtt-topics",
+  "contract_version": 1,
+  "root": "alteriom/v1",
+  "id_rule": "^[A-Za-z0-9_-]{1,64}$",
+  "layouts": {
+    "device_up": "alteriom/v1/d/{device}/up/{channel}",
+    "device_down": "alteriom/v1/d/{device}/down/{channel}",
+    "node_up": "alteriom/v1/d/{device}/node/{node}/up/{channel}",
+    "node_down": "alteriom/v1/d/{device}/node/{node}/down/{channel}"
+  },
+  "filters": {
+    "device_subscribe": ["alteriom/v1/d/{device}/down/#"],
+    "gateway_subscribe": ["alteriom/v1/d/{device}/down/#", "alteriom/v1/d/{device}/node/+/down/#"],
+    "backend_subscribe": ["alteriom/v1/d/+/up/#", "alteriom/v1/d/+/node/+/up/#"],
+    "backend_publish": ["alteriom/v1/d/+/down/#", "alteriom/v1/d/+/node/+/down/#"]
+  },
+  "channels": {
+    "up": {
+      "status": {"codes": [103, 202, 304], "node": true},
+      "info": {"codes": [104, 203, 305], "node": true},
+      "data": {"codes": [101, 200, 302], "node": true},
+      "heartbeat": {"codes": [102, 201, 303], "node": true},
+      "metrics": {"codes": [105, 204, 306], "node": true},
+      "resp": {"codes": [401, 403, 405], "node": true},
+      "fw": {"codes": [500], "node": true},
+      "mesh": {"codes": [600, 601, 602, 603, 604, 605, 610, 611, 612, 613, 614], "node": false}
+    },
+    "down": {
+      "cmd": {"codes": [400, 404, 406], "node": true}
+    }
+  },
+  "unrouted_codes": [300, 301, 402, 700, 800, 810]
+}

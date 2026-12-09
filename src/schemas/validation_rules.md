@@ -11,6 +11,27 @@ This file captures dynamic / contextual validation that is OUTSIDE pure structur
 - Only heartbeat topic may omit `firmware_version` when unchanged.
 - All other topics require the field.
 
+## Downlink Envelope (v0.11.0+)
+- Messages sent to a device (400 command, 404 config get request, 406 config set command) use `envelope.schema.json#/$defs/downlink_envelope`: the same fields and rules as the base envelope, with `firmware_version` optional, because the sender is not a device.
+- In a downlink message, `device_id` and `device_type` name the device the message is for.
+- Every message a device sends still requires `firmware_version` (heartbeat exception above).
+
+## Topic Contract (v0.11.0+)
+- `topics.json` is the source for every topic string: the layouts, the channels and the codes each channel carries. `src/topics.ts` wraps it.
+- Layouts: `alteriom/v1/d/<device>/up/<channel>` (device to backend), `alteriom/v1/d/<device>/down/<channel>` (backend to device), and for a mesh sensor relayed by its gateway `alteriom/v1/d/<gateway>/node/<sensor>/up|down/<channel>`.
+- The first ID in a topic is the device that holds the broker session. A consumer takes identity and tenancy from the topic, never from the payload.
+- `device_id` in the payload must equal the device in the topic, or the sensor on a `node` branch. Otherwise drop.
+- A message on these topics must carry `message_type`, and the code must belong to the topic's channel. Otherwise drop.
+- Codes in `unrouted_codes` (legacy 300 and 301, deprecated 402, 700, and the 800 and 810 containers) have no channel and cannot travel on these topics.
+- The `mesh` channel does not exist on a `node` branch.
+- Nothing is published retained. A device subscribes only to the filters in `filters.device_subscribe` (a gateway: `filters.gateway_subscribe`).
+- `checkTopic(topic, payload)` applies the payload rules above; it does not validate the payload against its schema.
+
+## Claim Code (v0.11.0+)
+- `provisioning/claim_code_vectors.json` holds the test vectors a firmware and a backend implementation must both reproduce. The package ships no implementation.
+- Code = first 40 bits of HMAC-SHA256(key: the 32-byte device secret, message: ASCII `alteriom-claim-v1` followed by the epoch as a 4-byte big-endian unsigned integer), written as 8 Crockford Base32 characters and shown as `XXXX-XXXX`.
+- A typed code is normalised before comparison: upper-cased, spaces and hyphens removed, `I` and `L` read as `1`, `O` read as `0`. `U` is rejected.
+
 ## Forbidden / Drop Conditions
 | Reason | Condition |
 |--------|----------|
@@ -61,7 +82,7 @@ This file captures dynamic / contextual validation that is OUTSIDE pure structur
   - `previous_version` stores the version to rollback to if update fails.
 
 ## Message Type Codes (v0.7.2+)
-- `message_type` field is OPTIONAL in all messages.
+- `message_type` field is OPTIONAL in the schemas, and REQUIRED on the v1 topics (see Topic Contract).
 - When present, must be one of the codes in the `message_type` enum of `envelope.schema.json`; each code maps to one validator in `MESSAGE_TYPE_MAP` (`src/validators.ts`). The codes are 101-105 (unified device, v0.8.0), 200-204 (sensor), 302-306 (gateway), 400-403 (command and control; 403 since v0.8.1), 500 (firmware), 600-605 (mesh), 610-614 (bridge management and time sync, v0.8.0), 700 (device config), 800 and 810 (batch and compressed envelopes).
 - **BREAKING (v0.8.0)**: gateway_info moved from 300 to 305 and gateway_metrics from 301 to 306. The envelope still accepts the legacy codes 300 and 301, and the classifier translates them to 305 and 306.
 - Message structure must match the declared type code (validation enforced).

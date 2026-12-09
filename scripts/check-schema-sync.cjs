@@ -30,14 +30,17 @@ function readJson(p){
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return { __read_error: e.message }; }
 }
 
-// Recursively collect expected schema JSON files (explicit pattern: *.schema.json + mqtt_v1_bundle.json)
+// Contract data that is not a JSON Schema but must stay in sync like one.
+const CONTRACT_DATA_FILES = new Set(['mqtt_v1_bundle.json', 'topics.json', 'claim_code_vectors.json']);
+
+// Recursively collect expected schema JSON files (explicit pattern: *.schema.json + contract data files)
 function* walkJsonFiles(dir, relativeDir = '') {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const relativePath = relativeDir ? path.join(relativeDir, entry.name) : entry.name;
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       yield* walkJsonFiles(fullPath, relativePath);
-    } else if (entry.name.endsWith('.schema.json') || entry.name === 'mqtt_v1_bundle.json') {
+    } else if (entry.name.endsWith('.schema.json') || CONTRACT_DATA_FILES.has(entry.name)) {
       yield relativePath;
     }
   }

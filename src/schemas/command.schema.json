@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.alteriom.io/mqtt/v1/command.schema.json",
   "title": "Device Command v1",
-  "description": "Command message sent from MQTT client to IoT device for control operations",
-  "allOf": [{"$ref": "envelope.schema.json"}],
+  "description": "Command message sent from MQTT client to IoT device for control operations. Uses the downlink envelope: firmware_version is optional (v0.11.0+).",
+  "allOf": [{"$ref": "envelope.schema.json#/$defs/downlink_envelope"}],
   "type": "object",
   "required": ["event", "command"],
   "properties": {
