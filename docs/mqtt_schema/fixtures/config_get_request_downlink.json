@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "message_type": 404,
+  "device_id": "ALT-441D64F804A0",
+  "device_type": "gateway",
+  "timestamp": "2026-12-08T14:31:00Z",
+  "correlation_id": "cfg-get-002",
+  "request": {
+    "sections": ["network"]
+  }
+}

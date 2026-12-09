@@ -1,6 +1,6 @@
 ---
-verified_at: 2026-10-15
-verified_commit: e5f0862bf733f7847ce67b653b66ab23468e071b
+verified_at: 2026-12-09
+verified_commit: 59a645db34a89bd311d5b8ae3ec0d474acdee344
 ---
 
 # Releasing — from the changelogs to npm
@@ -11,7 +11,7 @@ The procedure is `PUBLISH_CHECKLIST.md`; "8. Automated Path" is the one in use. 
 
 - The version lives in `package.json:3` and the lockfile, nowhere else: `npm run release:prepare -- <patch|minor|major|X.Y.Z>` sets both (`scripts/release-prepare.cjs:69`) and refuses a dirty tree. A document that keeps a "current version" by hand is drift ([documents.md](documents.md)), not something to keep in step.
 - `docs/mqtt_schema/CHANGELOG.md` is the one the release check reads (`scripts/check-release-integrity.cjs:11`): it needs a line starting `## ` that contains `v<version>` (`scripts/check-release-integrity.cjs:26`); "Pending" in that heading only warns. The house style is `## Unreleased (vX.Y.Z - title)` until the release, then `## YYYY-MM-DD (vX.Y.Z - title)`. The GitHub release notes are cut from the same heading (`mqtt-schema-create-release.yml`, "Extract changelog section").
-- `CHANGELOG.md` is Keep a Changelog (`## [Unreleased]`, then `## [X.Y.Z] - YYYY-MM-DD`) and ships in the package (`package.json:72`). A release dates both.
+- `CHANGELOG.md` is Keep a Changelog (`## [Unreleased]`, then `## [X.Y.Z] - YYYY-MM-DD`) and ships in the package (`package.json:80`). A release dates both.
 
 ## From merge to registries
 

@@ -1,6 +1,6 @@
 ---
-verified_at: 2026-10-15
-verified_commit: e5f0862bf733f7847ce67b653b66ab23468e071b
+verified_at: 2026-12-09
+verified_commit: 59a645db34a89bd311d5b8ae3ec0d474acdee344
 ---
 
 # Documents — what is pinned for agents, and who owns its facts
@@ -36,7 +36,7 @@ Each of these disagrees with its owner at the commit above; the owner is right, 
 
 | Document | What it says | What is true, and where |
 |---|---|---|
-| `README.md` (badge and "Features"), `PUBLISH_CHECKLIST.md` "14. Principles" | Ajv is a peer dependency | `ajv` and `ajv-formats` are runtime `dependencies`; there are no `peerDependencies` (`package.json:158`) |
-| `docs/mqtt_schema/validation_rules.md` "Message Type Codes (v0.7.2+)" | the list of allowed codes | that list predates v0.8.0; the codes are the envelope enum (`docs/mqtt_schema/envelope.schema.json:88`) and `src/validators.ts:225` |
+| `README.md` (badge and "Features"), `PUBLISH_CHECKLIST.md` "14. Principles" | Ajv is a peer dependency | `ajv` and `ajv-formats` are runtime `dependencies`; there are no `peerDependencies` (`package.json:168`) |
+| `docs/mqtt_schema/validation_rules.md` "Message Type Codes (v0.7.2+)" | the list of allowed codes | that list predates v0.8.0; the codes are the envelope enum (`docs/mqtt_schema/envelope.schema.json:109`) and `src/validators.ts:225` |
 | `docs/SCHEMA_EXTENSIBILITY_GUIDE.md` "Package Version (npm)" | current version 0.8.1 | a version kept by hand; the version is `package.json:3` |
 | `PUBLISH_CHECKLIST.md` "6. Commit & Tag (Manual Path)", "7. Publish (Manual Path)" | tag and publish by hand | the workflow tags on merge and publishes on a `release:` title; a hand-pushed tag makes it skip the publish ([release.md](release.md)) |

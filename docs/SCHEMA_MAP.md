@@ -77,6 +77,17 @@
 | **Batch Envelope** | `schemas/batch_envelope.schema.json` | **Message batching for 50-90% protocol overhead reduction** | **800** |
 | **Compressed Envelope** | `schemas/compressed_envelope.schema.json` | **Compressed message envelope for bandwidth optimization** | **810** |
 
+## Contract Data (v0.11.0+)
+
+Not JSON Schemas: data both sides of the wire read.
+
+| File | Path | Purpose |
+|------|------|---------|
+| Topic contract | `schemas/topics.json` | Topic layouts, channels and the codes each channel carries; wrapped by `buildTopic`, `parseTopic`, `channelForCode`, `checkTopic` |
+| Claim code vectors | `schemas/provisioning/claim_code_vectors.json` | Test vectors for the device claim code |
+
+Commands sent to a device (400, 404, 406) use the envelope's `$defs/downlink_envelope`, where `firmware_version` is optional.
+
 ## OTA Schemas
 
 | Schema | Path | Purpose |

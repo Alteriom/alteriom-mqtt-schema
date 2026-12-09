@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "message_type": 400,
+  "device_id": "ALT-441D64F804A0",
+  "device_type": "gateway",
+  "timestamp": "2026-12-08T14:30:00Z",
+  "event": "command",
+  "command": "restart",
+  "correlation_id": "cmd-1796740200-001",
+  "timeout_ms": 5000
+}

@@ -3,7 +3,7 @@
   "$id": "https://schemas.alteriom.io/mqtt/v1/config_set_command.schema.json",
   "title": "Config Set Command v1",
   "description": "Command to change a device's configuration (Type 406). Answered by CONFIG_SET_RESPONSE (Type 403).",
-  "allOf": [{"$ref": "envelope.schema.json"}],
+  "allOf": [{"$ref": "envelope.schema.json#/$defs/downlink_envelope"}],
   "type": "object",
   "required": ["message_type", "command"],
   "properties": {

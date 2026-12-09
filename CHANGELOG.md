@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The topic contract: `schemas/topics.json` (layouts, channels, the codes each channel carries) and the helpers `buildTopic`, `parseTopic`, `channelForCode`, `checkTopic`, `deviceSubscriptions` and `topicContract`, also exported from `@alteriom/mqtt-schema/topics`. Topics are `alteriom/v1/d/<device>/up|down/<channel>`, with a gateway's relayed sensors under `.../d/<gateway>/node/<sensor>/...`.
+- `schemas/provisioning/claim_code_vectors.json`: test vectors for the device claim code, for the firmware and the backend to prove their implementations against.
+- Fixtures for commands as a backend sends them: `command_downlink`, `config_get_request_downlink`, `config_set_command_downlink`.
+
+### Changed
+- `command` (400), `configGetRequest` (404) and `configSetCommand` (406) no longer require `firmware_version`: they are sent to a device, not by one. Every payload that was valid stays valid. `CommandMessage.firmware_version` is now optional in the TypeScript type.
+
 ## [0.10.0] - 2026-12-08
 
 ### Fixed

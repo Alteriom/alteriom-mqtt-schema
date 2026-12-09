@@ -33,6 +33,11 @@
       "require": "./dist/cjs/types.js",
       "import": "./dist/esm/types.js"
     },
+    "./topics": {
+      "types": "./dist/cjs/topics.d.ts",
+      "require": "./dist/cjs/topics.js",
+      "import": "./dist/esm/topics.js"
+    },
     "./schemas/*": {
       "default": "./schemas/*"
     },
@@ -58,6 +63,9 @@
       "types": [
         "dist/cjs/types.d.ts"
       ],
+      "topics": [
+        "dist/cjs/topics.d.ts"
+      ],
       "schemas/*": [
         "schemas/*"
       ],
@@ -74,6 +82,7 @@
     "dist/cjs/index.d.ts",
     "dist/cjs/validators.d.ts",
     "dist/cjs/types.d.ts",
+    "dist/cjs/topics.d.ts",
     "dist/cjs/generated/",
     "dist/esm/*.js",
     "dist/esm/package.json",

@@ -1,5 +1,19 @@
 # MQTT Schema Artifacts Changelog
 
+## Unreleased (v0.11.0 - Topic Contract)
+
+### Added
+- `topics.json`: the topic layouts, the channels and the message codes each channel carries. Every envelope code is in exactly one channel or in `unrouted_codes`.
+- `provisioning/claim_code_vectors.json`: claim code test vectors and the normalisation cases.
+- `envelope.schema.json` gains `$defs/downlink_envelope`: the base envelope with `firmware_version` optional.
+- `validation_rules.md`: "Downlink Envelope", "Topic Contract" and "Claim Code".
+- Fixtures `command_downlink.json`, `config_get_request_downlink.json`, `config_set_command_downlink.json`.
+
+### Changed
+- `command.schema.json` (400), `config_get_request.schema.json` (404) and `config_set_command.schema.json` (406) include the downlink envelope in place of the base envelope, so `firmware_version` is optional in them. All other rules are unchanged.
+
+**No breaking changes**: one rule is relaxed and none is tightened; the 53 fixtures of v0.10.0 validate unchanged.
+
 ## 2026-12-08 (v0.10.0 - Configuration Messages)
 
 ### Fixed

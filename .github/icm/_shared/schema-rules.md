@@ -1,6 +1,6 @@
 ---
-verified_at: 2026-10-15
-verified_commit: e5f0862bf733f7847ce67b653b66ab23468e071b
+verified_at: 2026-12-09
+verified_commit: 59a645db34a89bd311d5b8ae3ec0d474acdee344
 ---
 
 # Schema rules — compatibility, message codes, and what a change touches
@@ -13,13 +13,14 @@ verified_commit: e5f0862bf733f7847ce67b653b66ab23468e071b
 
 ## Message type codes
 
-- The codes that exist are the envelope's `message_type` enum (`docs/mqtt_schema/envelope.schema.json:88`) and `MESSAGE_TYPE_MAP` (`src/validators.ts:225`), which maps each to a validator; a new code goes in both. Code → schema file and purpose: `docs/SCHEMA_MAP.md`.
+- The codes that exist are the envelope's `message_type` enum (`docs/mqtt_schema/envelope.schema.json:109`) and `MESSAGE_TYPE_MAP` (`src/validators.ts:225`), which maps each to a validator; a new code goes in both. Code → schema file and purpose: `docs/SCHEMA_MAP.md`.
 - `message_type` is optional; without it the classifier's heuristics decide (`src/validators.ts:274`), in order, so a heuristic placed early can capture payloads that used to classify elsewhere. `test/unit/classification.test.ts` holds both paths.
 - A code is a wire contract with the firmware: it is never reused or moved without a major decision and a migration note.
 
 ## Field rules the schemas encode
 
-- Base fields: `docs/mqtt_schema/envelope.schema.json` `required`. Apart from the batch and compressed containers, `docs/mqtt_schema/sensor_heartbeat.schema.json` is the only schema that does not include the envelope, so it alone may omit `firmware_version` (`docs/mqtt_schema/validation_rules.md` "Heartbeat Firmware Version Exception").
+- Base fields: `docs/mqtt_schema/envelope.schema.json` `required`. Apart from the batch and compressed containers, `docs/mqtt_schema/sensor_heartbeat.schema.json` is the only schema that does not include the envelope, so among device messages it alone may omit `firmware_version` (`docs/mqtt_schema/validation_rules.md` "Heartbeat Firmware Version Exception"). Messages sent to a device (400, 404, 406) include the envelope's `$defs/downlink_envelope` instead, where `firmware_version` is optional (`docs/mqtt_schema/validation_rules.md` "Downlink Envelope").
+- Topics: which channel carries which code is `docs/mqtt_schema/topics.json`, and a code belongs to exactly one channel or to `unrouted_codes` (`test/unit/topics.test.ts`); a new code goes there too. The rules are `docs/mqtt_schema/validation_rules.md` "Topic Contract".
 - Forbidden alias keys, numeric ranges, sensor object rules and drop reasons: `docs/mqtt_schema/validation_rules.md` "Forbidden / Drop Conditions", "Sensor Object Semantics", "Metrics Constraints". Every range is enforced by the schema that carries the field (`battery_level`, `signal_strength` in `docs/mqtt_schema/sensor_data.schema.json`; `progress_pct` in `docs/mqtt_schema/firmware_status.schema.json`). Timing rules there are the backend's, not the schemas'.
 - Transports: MQTT, HTTP and the others validate against the same schemas; a transport adds only the optional `transport_metadata` defined once in the envelope and reused by the batch and compressed envelopes (`docs/HTTP_TRANSPORT_GUIDE.md` "Transport Metadata Field", `test/unit/transport-schema-coverage.test.ts`).
 - OTA: `docs/mqtt_schema/ota/ota-manifest.schema.json`, `types/ota-manifest.d.ts`, `docs/OTA_MANIFEST.md`, artifacts in `test/artifacts/ota/`.

@@ -62,9 +62,14 @@ const copyList = [
   'batch_envelope.schema.json',     // v0.7.3
   'compressed_envelope.schema.json', // v0.7.3
   'mqtt_v1_bundle.json',
+  'topics.json',                     // v0.11.0 - topic contract
   'validation_rules.md',
-  'ota/ota-manifest.schema.json'
+  'ota/ota-manifest.schema.json',
+  'provisioning/claim_code_vectors.json' // v0.11.0 - test vectors, shipped but not embedded
 ];
+
+// Shipped as files only: not compiled into schema_data.ts, to keep the bundles small.
+const notEmbedded = new Set(['provisioning/claim_code_vectors.json']);
 
 // Also copy types.ts into src/generated directory for isolated build (avoids external path at runtime)
 const typesSource = path.join(srcDir, 'types.ts');
@@ -139,7 +144,7 @@ function readJsonIfExists(name){
   if (!fs.existsSync(p)) return null;
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; }
 }
-const jsonSchemaFiles = copyList.filter(f => f.endsWith('.json'));
+const jsonSchemaFiles = copyList.filter(f => f.endsWith('.json') && !notEmbedded.has(f));
 for (const file of jsonSchemaFiles) {
   const varName = file.replace(/[-.\/]/g,'_').replace(/_schema_json$/,'_schema').replace(/\.json$/,'');
   const data = readJsonIfExists(file);

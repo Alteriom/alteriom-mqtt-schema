@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "message_type": 406,
+  "device_id": "ALT-112233445566",
+  "device_type": "sensor",
+  "timestamp": "2026-12-08T14:32:00Z",
+  "correlation_id": "cfg-set-002",
+  "command": {
+    "section": "sensor",
+    "config": {
+      "read_interval_ms": 60000
+    }
+  }
+}

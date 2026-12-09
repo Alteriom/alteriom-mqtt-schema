@@ -561,7 +561,7 @@ export interface ConfigSetCommandMessage extends BaseEnvelope {
 }
 
 export interface CommandMessage extends BaseEnvelope {
-  firmware_version: string;
+  firmware_version?: string; // Optional since v0.11.0: the sender is not a device
   event: 'command';
   command: string; // snake_case pattern (1-64 chars)
   correlation_id?: string; // Unique tracking ID (1-128 chars)
