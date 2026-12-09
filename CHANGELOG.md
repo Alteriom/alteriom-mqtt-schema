@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-09
+
 ### Added
 - The topic contract: `schemas/topics.json` (layouts, channels, the codes each channel carries) and the helpers `buildTopic`, `parseTopic`, `channelForCode`, `checkTopic`, `deviceSubscriptions` and `topicContract`, also exported from `@alteriom/mqtt-schema/topics`. Topics are `alteriom/v1/d/<device>/up|down/<channel>`, with a gateway's relayed sensors under `.../d/<gateway>/node/<sensor>/...`.
 - `schemas/provisioning/claim_code_vectors.json`: test vectors for the device claim code, for the firmware and the backend to prove their implementations against.
