@@ -1,6 +1,6 @@
 # MQTT Schema Artifacts Changelog
 
-## Unreleased (v0.11.0 - Topic Contract)
+## 2026-12-09 (v0.11.0 - Topic Contract)
 
 ### Added
 - `topics.json`: the topic layouts, the channels and the message codes each channel carries. Every envelope code is in exactly one channel or in `unrouted_codes`.
