@@ -1,6 +1,8 @@
 # MQTT Schema Artifacts Changelog
 
-## 2026-12-12 (v0.12.0 - Link Quality Percentage)
+## 2026-12-12 (v0.12.1 - Link Quality Percentage)
+
+0.12.0 was never published: its GitHub release was made before the version was set, and the repository's immutable releases keep that tag name used. 0.12.1 is the first release with this change; there is no other difference.
 
 ### Changed
 - `mesh_topology.schema.json` (601): `connections[].link_quality` maximum 1 becomes 100, described as a percentage (0-100). Type, `required` and every other rule are unchanged.
