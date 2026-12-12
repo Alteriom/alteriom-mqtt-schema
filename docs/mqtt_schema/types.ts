@@ -602,7 +602,7 @@ export interface MeshTopologyMessage extends BaseEnvelope {
   connections: Array<{
     from_node: string;
     to_node: string;
-    link_quality?: number; // 0-1
+    link_quality?: number; // 0-100 (percentage)
     latency_ms?: number;
     hop_count?: number; // >= 1
     [k: string]: unknown;

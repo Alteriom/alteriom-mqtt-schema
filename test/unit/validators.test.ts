@@ -468,6 +468,27 @@ describe('Validators', () => {
       const result = validators.meshTopology(validMessage);
       expect(result.valid).toBe(true);
     });
+
+    describe('link_quality is a percentage (0-100)', () => {
+      const topology = (linkQuality: number) => ({
+        schema_version: 1,
+        message_type: 601,
+        device_id: 'ALT-441D64F804A0',
+        device_type: 'gateway',
+        timestamp: '2026-12-12T04:00:00Z',
+        firmware_version: 'GW 3.0.0',
+        connections: [{ from_node: '123456', to_node: 'ALT-441D64F804A0', link_quality: linkQuality }],
+      });
+
+      it.each([0, 0.95, 1, 47, 95, 100])('accepts %s', (value) => {
+        expect(validators.meshTopology(topology(value)).valid).toBe(true);
+      });
+
+      it.each([-1, 100.5, 101, 255])('refuses %s', (value) => {
+        const result = validators.meshTopology(topology(value));
+        expect(result.valid).toBe(false);
+      });
+    });
   });
 
   describe('meshAlert validator', () => {
