@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `meshTopology` (601): `connections[].link_quality` is now a percentage, 0 to 100 (it was a score from 0 to 1). Alteriom firmware 3.0.0 already sends 0 to 100. Every payload that was valid stays valid, but a value such as 0.95 now reads as 0.95 %, not 95 %: a producer that sent a 0 to 1 score multiplies it by 100. The TypeScript comment says 0-100.
+
 ## [0.11.0] - 2026-12-09
 
 ### Added
