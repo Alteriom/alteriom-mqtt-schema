@@ -1,6 +1,6 @@
 ---
-verified_at: 2026-12-09
-verified_commit: 59a645db34a89bd311d5b8ae3ec0d474acdee344
+verified_at: 2026-12-29
+verified_commit: 860a744dea8935b7f5a191fc73fb2b7c29b38a1a
 ---
 
 # Releasing — from the changelogs to npm
@@ -11,7 +11,7 @@ The procedure is `PUBLISH_CHECKLIST.md`; "8. Automated Path" is the one in use. 
 
 - The version lives in `package.json:3` and the lockfile, nowhere else: `npm run release:prepare -- <patch|minor|major|X.Y.Z>` sets both (`scripts/release-prepare.cjs:69`) and refuses a dirty tree. A document that keeps a "current version" by hand is drift ([documents.md](documents.md)), not something to keep in step.
 - `docs/mqtt_schema/CHANGELOG.md` is the one the release check reads (`scripts/check-release-integrity.cjs:11`): it needs a line starting `## ` that contains `v<version>` (`scripts/check-release-integrity.cjs:26`); "Pending" in that heading only warns. The house style is `## Unreleased (vX.Y.Z - title)` until the release, then `## YYYY-MM-DD (vX.Y.Z - title)`. The GitHub release notes are cut from the same heading (`mqtt-schema-create-release.yml`, "Extract changelog section").
-- `CHANGELOG.md` is Keep a Changelog (`## [Unreleased]`, then `## [X.Y.Z] - YYYY-MM-DD`) and ships in the package (`package.json:80`). A release dates both.
+- `CHANGELOG.md` is Keep a Changelog (`## [Unreleased]`, then `## [X.Y.Z] - YYYY-MM-DD`) and ships in the package (`package.json:88`). A release dates both.
 
 ## From merge to registries
 
@@ -26,7 +26,7 @@ The merge, the dispatch of `mqtt-schema-create-release.yml` and any repair dispa
 
 ## A version tagged but not published
 
-A version bump merged under any other title gets its tag and no package, and the existing tag then makes every later run skip that version. That is how `mqtt-schema-v0.8.1` and `mqtt-schema-v0.8.2` came to exist while npm's `latest` stayed at 0.8.0 (`npm view @alteriom/mqtt-schema dist-tags`, read 2026-10-15). The repair is `mqtt-schema-publish-manual.yml`: its `version` input must equal `package.json` at the ref it runs on, and it skips a registry that already has the version, so a person dispatches it with the tag as the ref (`gh workflow run mqtt-schema-publish-manual.yml --ref mqtt-schema-vX.Y.Z -f version=X.Y.Z`), never from a `main` that has moved on. The next release's notes cover the skipped tags (`PUBLISH_CHECKLIST.md:148`).
+A version bump merged under any other title gets its tag and no package, and the existing tag then makes every later run skip that version. That is how `mqtt-schema-v0.8.1` and `mqtt-schema-v0.8.2` came to exist while npm's `latest` stayed at 0.8.0 (`npm view @alteriom/mqtt-schema dist-tags`, read 2026-10-15). The repair is `mqtt-schema-publish-manual.yml`: its `version` input must equal `package.json` at the ref it runs on, and it skips a registry that already has the version, so a person dispatches it with the tag as the ref (`gh workflow run mqtt-schema-publish-manual.yml --ref mqtt-schema-vX.Y.Z -f version=X.Y.Z`), never from a `main` that has moved on. The next release's notes cover the skipped tags (`PUBLISH_CHECKLIST.md:138`).
 
 ## Not used, and why
 

@@ -46,12 +46,22 @@
         "error_code": {
           "type": "string",
           "maxLength": 64,
-          "description": "Machine-readable error code if status is error or rejected"
+          "description": "Machine-readable error code if status is error or rejected: CONFIG_REFUSED (see rejected_config), UNKNOWN_SECTION, or SENSOR_UNREACHABLE from a gateway that cannot reach its sensor"
         },
         "error_message": {
           "type": "string",
           "maxLength": 256,
           "description": "Human-readable error description"
+        },
+        "rejected_config": {
+          "type": "object",
+          "description": "Settings that were refused, each with a reason code (v0.13.0+): unknown_setting, not_writable, invalid_type, out_of_range, conflict or storage_failed. A receiver treats a reason it does not know as a refusal.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^[a-z0-9_]+$"
+          }
         }
       },
       "additionalProperties": true

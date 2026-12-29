@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "message_type": 405,
+  "device_id": "ALT-588C81A32BAC",
+  "device_type": "sensor",
+  "timestamp": "2026-12-29T22:30:00Z",
+  "firmware_version": "3.1.0",
+  "configuration": {
+    "network": {
+      "wifi_ssid": "",
+      "wifi_password": "",
+      "mesh_prefix": "AlteriomMesh",
+      "mesh_password": null,
+      "mesh_port": 5555,
+      "mesh_channel": 7
+    }
+  },
+  "metadata": {
+    "catalog_version": 1,
+    "is_configured": true
+  }
+}

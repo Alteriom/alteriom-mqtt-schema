@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.alteriom.io/mqtt/v1/config_get_response.schema.json",
   "title": "Config Get Response v1",
-  "description": "A device's current configuration (Type 405), sent in answer to CONFIG_GET_REQUEST (Type 404).",
+  "description": "A device's current configuration (Type 405): sent in answer to CONFIG_GET_REQUEST (Type 404) with its correlation_id, or unasked, without one, when the device starts, joins or was changed at the board (v0.13.0+).",
   "allOf": [{"$ref": "envelope.schema.json"}],
   "type": "object",
   "required": ["message_type", "configuration"],
@@ -19,7 +19,7 @@
     },
     "configuration": {
       "type": "object",
-      "description": "Current configuration, one object per section (e.g., network, sensor, mqtt)",
+      "description": "Current configuration, one object per section. The sections and their settings are listed in config_catalog.json; a catalogue firmware sends one section per message.",
       "additionalProperties": {"type": "object"}
     },
     "metadata": {
@@ -28,9 +28,22 @@
       "properties": {
         "last_modified": {"type": "string", "format": "date-time", "description": "When the configuration last changed"},
         "backup_count": {"type": "integer", "minimum": 0, "description": "Number of stored configuration backups"},
-        "is_configured": {"type": "boolean", "description": "Whether the device has completed initial configuration"}
+        "is_configured": {"type": "boolean", "description": "Whether the device has completed initial configuration"},
+        "catalog_version": {"type": "integer", "minimum": 1, "description": "Edition of config_catalog.json the firmware was built from (v0.13.0+)"},
+        "part": {"type": "integer", "minimum": 1, "description": "Position of this message when one answer is sent as several (v0.13.0+)"},
+        "parts": {"type": "integer", "minimum": 1, "description": "Number of messages in the answer (v0.13.0+)"}
       },
       "additionalProperties": true
+    },
+    "error_code": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Present when the request could not be answered; configuration is then empty (v0.13.0+). Defined values: UNKNOWN_SECTION, and SENSOR_UNREACHABLE from a gateway that cannot reach its sensor"
+    },
+    "error_message": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Human-readable error description (v0.13.0+)"
     }
   },
   "additionalProperties": true

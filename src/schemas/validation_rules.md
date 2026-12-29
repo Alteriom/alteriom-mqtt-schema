@@ -119,6 +119,30 @@ This file captures dynamic / contextual validation that is OUTSIDE pure structur
   - `last_modified` must be ISO 8601 timestamp.
   - `validation_errors` array contains objects with `field` and `error` properties.
 
+## Configuration and the settings catalogue (v0.13.0+)
+Codes 404 (read), 405 (report), 406 (change) and 403 (result). `config_catalog.json` lists every section and setting, its type and limits, and whether the platform may change it; `config_catalog.schema.json` is its shape and `src/config.ts` wraps it. The message schemas stay open: they do not enforce the catalogue, so a report from a newer firmware is still valid. Code 700 above is an older vocabulary on no topic.
+
+What a sender and a receiver do:
+- **One section per message.** A 405 carries one section. A 406 names one catalogue section in `command.section`; `all`, a missing section, or a section that is not of the device's role is refused with `UNKNOWN_SECTION`. An answer to a 404 for several sections is several 405 messages with the same `correlation_id`, numbered by `metadata.part` of `metadata.parts`.
+- **Reports, asked or not.** A device sends a 405 in answer to a 404, with its `correlation_id`, and without one when it starts, joins, or was changed at the board. A 405 carries every setting of its section that the build stores, whatever `include_defaults` says.
+- **The device says its edition.** Every 405 from a catalogue firmware carries `metadata.catalog_version`. A setting is offered for change only when it has `writable_since` at or below that edition and no `access: device`.
+- **All or nothing.** A device applies every value of a 406 or none. One refused value makes `result.status` `rejected` with `error_code` `CONFIG_REFUSED` and every refused setting in `rejected_config`; `partial` is not used. With `validate_only` the answer is the same and nothing is applied.
+- **Secrets.** A setting marked `secret` is reported as `null` when a value is stored and `""` when none is, and never echoed in `applied_config`.
+- **Words, not numbers.** An `enum` setting travels as one of the catalogue's words.
+- **A request that cannot be served.** A read is answered by a 405 with an empty `configuration` and `error_code`: `UNKNOWN_SECTION`, or `SENSOR_UNREACHABLE` from a gateway that cannot reach its sensor. A change is answered by a 403 with `UNKNOWN_SECTION` (`status` `rejected`) or `SENSOR_UNREACHABLE` (`status` `error`).
+- **Size.** No section's complete report, with its envelope, exceeds 1,024 bytes (`test/unit/config-catalog.test.ts` builds the worst case of each).
+- **Names are kept.** A setting that has `writable_since` is never renamed, retyped or narrowed without a major version. One without it may still be renamed in a minor release, because no device acts on it.
+
+How one value is judged, in this order; the first reason that applies is the one in `rejected_config`:
+1. `unknown_setting`: the section has no such setting in the device's edition.
+2. `not_writable`: set at the board only, or not changeable in the device's edition. This comes before the value is looked at.
+3. `invalid_type`: wrong JSON type, or a word outside `values`. `true` is not a number and `1` is not `true`. An `integer` is a JSON number with no fractional part, so `15000.0` is one.
+4. `out_of_range`: outside `minimum`/`maximum` (both included), outside `min_bytes`/`max_bytes` counted in UTF-8 bytes, a character the `pattern` does not list, or a control character (below U+0020, or U+007F) in any text.
+5. `conflict`: a rule of the section (`a` `gte`, `gt` or `ne` `b`) would be broken. A rule is judged only when the change names one of its two settings and none of those was refused above, with the asked value where one is given and the stored one otherwise; each setting of the rule that the change names is refused.
+6. `storage_failed`: the board could not save. Nothing is applied: `status` is `error` and every setting of the command is listed.
+
+A `pattern` has one form, `^[A-Za-z0-9<others>]+$` (or `*$`): letters, digits and the listed characters, checked over the whole value. A receiver treats a reason or an error code it does not know as a refusal. `config_catalog_vectors.json` holds cases with the expected answer; the package's `checkConfigChange`, the firmware and the backend are each tested against it.
+
 ## Extensibility
 - Unknown top-level keys tolerated (future evolution) except if they collide with any deprecated alias or reserved future keys announced in CHANGELOG.
 

@@ -1,0 +1,186 @@
+{
+  "catalog": "alteriom-config",
+  "catalog_version": 1,
+  "sections": {
+    "sensors": {
+      "title": "Measurements",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "read_interval_ms": { "type": "integer", "minimum": 1000, "maximum": 3600000, "unit": "ms", "writable_since": 1, "description": "Time between two readings of the sensors." },
+        "transmission_interval_ms": { "type": "integer", "minimum": 10000, "maximum": 7200000, "unit": "ms", "writable_since": 1, "description": "Time between two sends of the readings." }
+      },
+      "rules": [{ "op": "gte", "a": "transmission_interval_ms", "b": "read_interval_ms" }]
+    },
+    "power": {
+      "title": "Power and sleep",
+      "roles": ["sensor"],
+      "settings": {
+        "deep_sleep_enabled": { "type": "boolean", "writable_since": 1, "description": "Sleep between sends." },
+        "deep_sleep_interval_ms": { "type": "integer", "minimum": 30000, "maximum": 86400000, "unit": "ms", "writable_since": 1, "description": "Length of one sleep." },
+        "deep_sleep_mode": { "type": "enum", "values": ["short_term", "long_term"], "description": "Short sleeps between readings, or long hibernation." },
+        "remote_wakeup_enabled": { "type": "boolean", "description": "Wake on a signal on a pin." },
+        "wakeup_gpio_pin": { "type": "integer", "description": "Pin that wakes the board." },
+        "wakeup_gpio_level": { "type": "enum", "values": ["low", "high"], "description": "Signal level that wakes the board." }
+      }
+    },
+    "calibration": {
+      "title": "Calibration",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "temperature_offset": { "type": "number", "minimum": -20, "maximum": 20, "unit": "C", "writable_since": 1, "description": "Added to every temperature reading." },
+        "humidity_offset": { "type": "number", "minimum": -30, "maximum": 30, "unit": "%RH", "writable_since": 1, "description": "Added to every humidity reading." },
+        "pressure_offset": { "type": "number", "minimum": -200, "maximum": 200, "unit": "hPa", "writable_since": 1, "description": "Added to every pressure reading." },
+        "light_min": { "type": "integer", "unit": "raw", "description": "Raw light value shown as 0 %." },
+        "light_max": { "type": "integer", "unit": "raw", "description": "Raw light value shown as 100 %." }
+      }
+    },
+    "identity": {
+      "title": "Name and place",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "device_name": { "type": "string", "min_bytes": 1, "max_bytes": 31, "pattern": "^[A-Za-z0-9_-]+$", "writable_since": 1, "description": "Name the board gives itself." },
+        "device_location": { "type": "string", "min_bytes": 1, "max_bytes": 63, "writable_since": 1, "description": "Where the board is installed." }
+      }
+    },
+    "logging": {
+      "title": "Logging",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "level": { "type": "enum", "values": ["none", "error", "warn", "info", "debug"], "writable_since": 1, "description": "Detail of the board's log." },
+        "timestamps_enabled": { "type": "boolean", "writable_since": 1, "description": "Put the time on each log line." },
+        "module_filter": { "type": "string", "min_bytes": 0, "max_bytes": 63, "pattern": "^[A-Za-z0-9_,]*$", "writable_since": 1, "description": "Modules that log, separated by commas; empty means all." }
+      }
+    },
+    "display": {
+      "title": "Display",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "enabled": { "type": "boolean", "description": "Screen on." },
+        "brightness": { "type": "integer", "description": "Screen brightness, 0 to 255." },
+        "timeout_ms": { "type": "integer", "unit": "ms", "description": "Time before the screen turns off." }
+      }
+    },
+    "sensor_slots": {
+      "title": "Sensors on the board",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "slot0_type": { "type": "enum", "values": ["disabled", "bme280", "dht", "gps", "light", "power", "bmp280", "pressure", "custom"], "description": "Sensor in slot 0." },
+        "slot1_type": { "type": "enum", "values": ["disabled", "bme280", "dht", "gps", "light", "power", "bmp280", "pressure", "custom"], "description": "Sensor in slot 1." },
+        "slot2_type": { "type": "enum", "values": ["disabled", "bme280", "dht", "gps", "light", "power", "bmp280", "pressure", "custom"], "description": "Sensor in slot 2." },
+        "slot3_type": { "type": "enum", "values": ["disabled", "bme280", "dht", "gps", "light", "power", "bmp280", "pressure", "custom"], "description": "Sensor in slot 3." },
+        "max_bme280": { "type": "integer", "description": "BME280 sensors to look for." },
+        "max_bmp280": { "type": "integer", "description": "BMP280 sensors to look for." },
+        "max_dht": { "type": "integer", "description": "DHT sensors to look for." },
+        "max_instances": { "type": "integer", "description": "Most sensors of one type." }
+      }
+    },
+    "network": {
+      "title": "Mesh and Wi-Fi",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "wifi_ssid": { "type": "string", "min_bytes": 0, "max_bytes": 31, "description": "Wi-Fi network the gateway joins." },
+        "wifi_password": { "type": "string", "min_bytes": 0, "max_bytes": 63, "secret": true, "description": "Password of that Wi-Fi network." },
+        "mesh_prefix": { "type": "string", "min_bytes": 1, "max_bytes": 31, "description": "Name of the mesh." },
+        "mesh_password": { "type": "string", "min_bytes": 8, "max_bytes": 63, "secret": true, "description": "Password of the mesh." },
+        "mesh_port": { "type": "integer", "description": "Port the mesh uses." },
+        "mesh_channel": { "type": "integer", "access": "device", "description": "Wi-Fi channel of the mesh." }
+      }
+    },
+    "mqtt": {
+      "title": "Broker connection",
+      "roles": ["gateway"],
+      "settings": {
+        "server": { "type": "string", "min_bytes": 0, "max_bytes": 63, "access": "device", "description": "Development broker, used only when platform.dev_broker is true." },
+        "port": { "type": "integer", "access": "device", "description": "Port of the development broker." },
+        "max_retry_attempts": { "type": "integer", "description": "Tries before the pause." },
+        "circuit_breaker_ms": { "type": "integer", "unit": "ms", "description": "Length of the pause after too many failed tries." },
+        "hourly_retry_enabled": { "type": "boolean", "description": "Keep trying after the pause." },
+        "hourly_retry_ms": { "type": "integer", "unit": "ms", "description": "Time between those later tries." },
+        "initial_retry_ms": { "type": "integer", "unit": "ms", "description": "Wait before the second try." },
+        "max_retry_ms": { "type": "integer", "unit": "ms", "description": "Longest wait between two tries." },
+        "backoff_multiplier": { "type": "integer", "description": "Factor by which the wait grows." }
+      }
+    },
+    "links": {
+      "title": "Link order and fallback",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "mode": { "type": "enum", "values": ["mesh", "wifi", "lora", "lte"], "description": "Link the board uses." },
+        "primary": { "type": "enum", "values": ["disabled", "lora", "lte", "wifi_mesh", "wifi_station", "bluetooth", "auto"], "description": "First link to try." },
+        "secondary": { "type": "enum", "values": ["disabled", "lora", "lte", "wifi_mesh", "wifi_station", "bluetooth", "auto"], "description": "Second link to try." },
+        "tertiary": { "type": "enum", "values": ["disabled", "lora", "lte", "wifi_mesh", "wifi_station", "bluetooth", "auto"], "description": "Third link to try." },
+        "auto_fallback": { "type": "boolean", "description": "Move to the next link when one fails." },
+        "retry_attempts": { "type": "integer", "description": "Tries before moving to the next link." },
+        "timeout_ms": { "type": "integer", "unit": "ms", "description": "Wait before a link counts as failed." }
+      }
+    },
+    "encoding": {
+      "title": "Message encoding",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "enabled": { "type": "boolean", "description": "Encode readings on the mesh." },
+        "encryption_enabled": { "type": "boolean", "description": "Encrypt readings on the mesh." },
+        "key": { "type": "string", "min_bytes": 1, "max_bytes": 16, "secret": true, "description": "Key shared by the gateway and its sensors." }
+      }
+    },
+    "lora": {
+      "title": "LoRa",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "channel": { "type": "integer", "description": "LoRa channel." },
+        "power_dbm": { "type": "integer", "unit": "dBm", "description": "Transmit power." },
+        "frequency_mhz": { "type": "number", "unit": "MHz", "description": "Frequency." },
+        "spreading_factor": { "type": "integer", "description": "Spreading factor." },
+        "coding_rate": { "type": "integer", "description": "Coding rate, as the 5 of 4/5." },
+        "bandwidth_khz": { "type": "integer", "unit": "kHz", "description": "Bandwidth." },
+        "sync_word": { "type": "integer", "description": "Sync word." },
+        "adaptive_power_enabled": { "type": "boolean", "description": "Adjust the transmit power to the link." },
+        "adaptive_min_power_dbm": { "type": "integer", "unit": "dBm", "description": "Lowest transmit power." },
+        "adaptive_max_power_dbm": { "type": "integer", "unit": "dBm", "description": "Highest transmit power." },
+        "adaptive_rssi_min_dbm": { "type": "integer", "unit": "dBm", "description": "Signal below which power goes up." },
+        "adaptive_rssi_max_dbm": { "type": "integer", "unit": "dBm", "description": "Signal above which power goes down." },
+        "adaptive_snr_min_db": { "type": "number", "unit": "dB", "description": "Signal-to-noise below which power goes up." },
+        "adaptive_interval_ms": { "type": "integer", "unit": "ms", "description": "Time between two adjustments." },
+        "adaptive_step_db": { "type": "integer", "unit": "dB", "description": "Size of one adjustment." }
+      }
+    },
+    "lte": {
+      "title": "Cellular",
+      "roles": ["sensor", "gateway"],
+      "settings": {
+        "enabled": { "type": "boolean", "description": "Cellular modem on." },
+        "apn": { "type": "string", "min_bytes": 0, "max_bytes": 63, "description": "Access point name." },
+        "apn_user": { "type": "string", "min_bytes": 0, "max_bytes": 31, "description": "Access point user." },
+        "apn_password": { "type": "string", "min_bytes": 0, "max_bytes": 63, "secret": true, "description": "Access point password." },
+        "sim_pin": { "type": "string", "min_bytes": 0, "max_bytes": 7, "secret": true, "description": "PIN of the SIM card." },
+        "modem_type": { "type": "enum", "values": ["sim7600", "sim7000", "generic"], "description": "Modem model." },
+        "band": { "type": "integer", "description": "Band, 0 for automatic." },
+        "network_mode": { "type": "enum", "values": ["auto", "lte_only", "fallback_2g_3g"], "description": "Networks the modem may use." },
+        "connect_timeout_ms": { "type": "integer", "unit": "ms", "description": "Wait for a connection." },
+        "auto_reconnect": { "type": "boolean", "description": "Reconnect after a loss." },
+        "power_save_enabled": { "type": "boolean", "description": "Modem power saving." },
+        "psm_tau_s": { "type": "integer", "unit": "s", "description": "Longest modem sleep." },
+        "psm_active_s": { "type": "integer", "unit": "s", "description": "Time the modem listens after waking." },
+        "gnss_enabled": { "type": "boolean", "description": "Position from the modem." },
+        "min_signal_dbm": { "type": "integer", "unit": "dBm", "description": "Weakest signal to stay connected." },
+        "data_roaming": { "type": "boolean", "description": "Data on another operator's network." },
+        "uart_baud": { "type": "integer", "unit": "baud", "description": "Speed of the modem's serial line." },
+        "rx_pin": { "type": "integer", "description": "Pin that receives from the modem." },
+        "tx_pin": { "type": "integer", "description": "Pin that sends to the modem." },
+        "power_pin": { "type": "integer", "description": "Pin that powers the modem." }
+      }
+    },
+    "platform": {
+      "title": "Platform login and ownership",
+      "roles": ["gateway"],
+      "settings": {
+        "mqtt_username": { "type": "string", "min_bytes": 0, "max_bytes": 63, "access": "device", "description": "Login the platform issued." },
+        "mqtt_password": { "type": "string", "min_bytes": 0, "max_bytes": 63, "access": "device", "secret": true, "description": "Password the platform issued." },
+        "dev_broker": { "type": "boolean", "access": "device", "description": "Use the development broker instead of the platform's." },
+        "organization_id": { "type": "string", "min_bytes": 0, "max_bytes": 31, "access": "device", "description": "Organization stored on the board." },
+        "customer_id": { "type": "string", "min_bytes": 0, "max_bytes": 31, "access": "device", "description": "Customer stored on the board." },
+        "device_group": { "type": "string", "min_bytes": 0, "max_bytes": 31, "access": "device", "description": "Group stored on the board." }
+      }
+    }
+  }
+}

@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The settings catalogue: `schemas/config_catalog.json` lists every configuration section and setting carried by codes 403 to 406 (95 settings in 14 sections), with type, limits, unit, the edition from which the platform may change it, what is set at the board only and what is secret. `configCatalog`, `configSection`, `checkConfigChange` and `isConfigSettingWritable` wrap it, also from `@alteriom/mqtt-schema/config`. `schemas/config_catalog.schema.json` describes the file, and `schemas/config_catalog_vectors.json` gives check cases for the firmware and the backend to prove their own checks against.
+- `configSetResponse` (403): optional `result.rejected_config`, the reason each refused setting was refused. Types `ConfigRejectReason`, `ConfigSetErrorCode`.
+- `configGetResponse` (405): optional `metadata.catalog_version`, `metadata.part`, `metadata.parts`, `error_code` and `error_message`. A report may now be sent without being asked, with no `correlation_id`.
+- Rules for all of it in `validation_rules.md`, "Configuration and the settings catalogue": one section per message, a change is applied whole or not at all, secrets are never sent.
+
+### Changed
+- Descriptions only on `configGetRequest` (404), `configSetCommand` (406) and `command` (400), whose examples no longer show `set_interval` and `update_config`. Every payload that was valid stays valid.
+- Smaller package (86 KB packed, from 98 KB, with the catalogue added): the compiled modules embed each schema on one line and without its descriptions, titles and examples, which a validator does not read, and no longer embed the two files no module uses (the bundle index and the OTA manifest schema). Validation is unchanged, and every file under `schemas/` ships complete as before.
+
 ## [0.12.1] - 2026-12-12
 
 0.12.0 was never published: its GitHub release was made before the version was set, and the repository's immutable releases keep that tag name used. 0.12.1 is the first release with this change; there is no other difference.

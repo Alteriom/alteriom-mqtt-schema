@@ -180,6 +180,22 @@ if (!check.ok) drop(check.reason); // 'device_mismatch', 'wrong_channel', ...
 
 `schemas/provisioning/claim_code_vectors.json` holds the test vectors for the device claim code, for the firmware and the backend to prove their implementations against. The rules for both are in [validation_rules.md](docs/mqtt_schema/validation_rules.md).
 
+## Configuration
+
+Codes 404 (read), 405 (report), 406 (change) and 403 (result) carry a device's settings. Which settings exist is data too: `schemas/config_catalog.json` lists every section and setting with its type, limits and unit, whether the platform may change it and from which edition of the catalogue, and whether it is a secret that never leaves the board.
+
+```ts
+import { configCatalog, configSection, checkConfigChange } from '@alteriom/mqtt-schema';
+
+configSection('sensors')?.settings.read_interval_ms; // { type: 'integer', minimum: 1000, ... }
+
+// What a device of that role and edition answers to a 406, before it is sent:
+checkConfigChange('sensors', { read_interval_ms: 500 }, { catalogVersion: 1, role: 'sensor' });
+// { ok: false, errorCode: 'CONFIG_REFUSED', rejected: { read_interval_ms: 'out_of_range' } }
+```
+
+`catalogVersion` is the `metadata.catalog_version` of the device's reports; pass `current` (the section as last reported) so rules between two settings are judged. The message schemas do not enforce the catalogue: a report from a newer firmware stays valid. `schemas/config_catalog_vectors.json` holds check cases with the expected answer, for the firmware and the backend to prove their own checks against. The rules are in [validation_rules.md](docs/mqtt_schema/validation_rules.md), "Configuration and the settings catalogue".
+
 ## Raw schemas and the OTA manifest
 
 The JSON files are published under `schemas/` for other tooling:
@@ -207,6 +223,7 @@ See [docs/OTA_MANIFEST.md](docs/OTA_MANIFEST.md) for the rich and minimal manife
 | `ValidatorName` | Union of the validator names |
 | `MessageTypeCodes`, `LEGACY_CODE_MAP` | Code table and legacy code translation |
 | `buildTopic`, `parseTopic`, `channelForCode`, `checkTopic`, `deviceSubscriptions`, `topicContract` | The topic contract (also at `@alteriom/mqtt-schema/topics`) |
+| `configCatalog`, `configSection`, `checkConfigChange`, `isConfigSettingWritable` | The settings catalogue (also at `@alteriom/mqtt-schema/config`) |
 | `*Message` interfaces, `AnyMqttV1Message` | Message types |
 | `is*Message(msg)` | Shape-only type guards |
 

@@ -17,12 +17,10 @@
       "minLength": 1,
       "maxLength": 64,
       "pattern": "^[a-z][a-z0-9_]*$",
-      "description": "Command name in snake_case (e.g., read_sensors, set_interval, restart)",
+      "description": "Command name in snake_case (e.g., read_sensors, restart, get_status). Configuration is read and changed with codes 404 and 406, not with a command.",
       "examples": [
         "read_sensors",
-        "set_interval",
         "enable_sensor",
-        "update_config",
         "restart",
         "get_status"
       ]
@@ -39,7 +37,6 @@
       "description": "Command-specific parameters (validated by device)",
       "additionalProperties": true,
       "examples": [
-        {"interval": 30000},
         {"sensor": "temperature", "enabled": true},
         {"immediate": true, "sensors": ["temperature", "humidity"]}
       ]

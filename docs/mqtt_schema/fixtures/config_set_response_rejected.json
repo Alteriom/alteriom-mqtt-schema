@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "message_type": 403,
+  "device_id": "ALT-588C81A32BAC",
+  "device_type": "sensor",
+  "timestamp": "2026-12-29T22:33:01Z",
+  "firmware_version": "3.1.0",
+  "correlation_id": "cfg-set-7f3b",
+  "result": {
+    "status": "rejected",
+    "section": "sensors",
+    "error_code": "CONFIG_REFUSED",
+    "error_message": "The device refused 2 settings",
+    "rejected_config": {
+      "read_interval_ms": "out_of_range",
+      "sampling_interval_ms": "unknown_setting"
+    },
+    "requires_restart": false,
+    "backup_created": false
+  }
+}

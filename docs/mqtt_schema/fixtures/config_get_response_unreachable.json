@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "message_type": 405,
+  "device_id": "ALT-588C81A32BAC",
+  "device_type": "sensor",
+  "timestamp": "2026-12-29T22:32:00Z",
+  "firmware_version": "3.1.0",
+  "correlation_id": "cfg-get-9b",
+  "configuration": {},
+  "error_code": "SENSOR_UNREACHABLE",
+  "error_message": "The gateway has not heard from this sensor"
+}

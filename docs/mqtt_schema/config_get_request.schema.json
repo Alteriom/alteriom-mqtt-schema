@@ -24,7 +24,7 @@
       "properties": {
         "sections": {
           "type": "array",
-          "description": "Configuration sections to return (e.g., 'network', 'sensor', 'mqtt'); empty means all",
+          "description": "Configuration sections to return, by their names in config_catalog.json; empty means all",
           "maxItems": 10,
           "uniqueItems": true,
           "items": {"type": "string", "minLength": 1, "maxLength": 32}
@@ -32,7 +32,7 @@
         "include_defaults": {
           "type": "boolean",
           "default": false,
-          "description": "Whether to include values still at their defaults"
+          "description": "Whether to include values still at their defaults. A catalogue firmware always reports every setting of a section."
         }
       },
       "additionalProperties": true

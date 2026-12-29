@@ -259,7 +259,7 @@ Schemas are embedded as JavaScript objects (not loaded at runtime):
 
 1. Schemas live in `docs/mqtt_schema/` (source of truth)
 2. `scripts/copy-schemas.cjs` copies them to `src/schemas/`
-3. Build generates `src/schema_data.ts` with embedded constants
+3. Build generates `src/schema_data.ts` with embedded constants: each schema on one line and without its descriptions, titles and examples (`scripts/schema-annotations.cjs`), since a validator reads none of them and the text is in the package twice; `topics.json` and `config_catalog.json` are embedded whole
 4. No runtime file I/O required
 5. Tree-shakeable when only specific validators imported
 
