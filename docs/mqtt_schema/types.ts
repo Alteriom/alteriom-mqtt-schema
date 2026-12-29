@@ -520,11 +520,32 @@ export interface ConfigSetResponseMessage extends BaseEnvelope {
     applied_config?: Record<string, unknown>;
     requires_restart?: boolean;
     backup_created?: boolean;
-    error_code?: string; // max 64 chars
+    error_code?: ConfigSetErrorCode | (string & {}); // max 64 chars
     error_message?: string; // max 256 chars
+    // v0.13.0: each refused setting with its reason. The wire type is an open
+    // string, so a newer device's reason is still a valid message.
+    rejected_config?: Record<string, ConfigRejectReason | (string & {})>;
     [k: string]: unknown;
   };
 }
+
+// v0.13.0 - why a device refused one setting of a CONFIG_SET_COMMAND (Type 406).
+export type ConfigRejectReason =
+  | 'unknown_setting' // the section has no such setting in the device's edition
+  | 'not_writable' // set at the board only, or not changeable in the device's edition
+  | 'invalid_type' // wrong JSON type, or a word outside the setting's values
+  | 'out_of_range' // outside the limits, the byte limits or the pattern
+  | 'conflict' // a rule between two settings would be broken
+  | 'storage_failed'; // the board could not save it
+
+// v0.13.0 - result.error_code of a CONFIG_SET_RESPONSE (Type 403).
+export type ConfigSetErrorCode =
+  | 'CONFIG_REFUSED' // see rejected_config
+  | 'UNKNOWN_SECTION' // not a section of the catalogue for this device's role; 'all' included
+  | 'SENSOR_UNREACHABLE'; // from a gateway that cannot reach its sensor
+
+// v0.13.0 - error_code of a CONFIG_GET_RESPONSE (Type 405) that carries no configuration.
+export type ConfigGetErrorCode = 'UNKNOWN_SECTION' | 'SENSOR_UNREACHABLE';
 
 export interface ConfigGetRequestMessage extends BaseEnvelope {
   message_type: 404;
@@ -538,22 +559,68 @@ export interface ConfigGetRequestMessage extends BaseEnvelope {
 
 export interface ConfigGetResponseMessage extends BaseEnvelope {
   message_type: 405;
-  correlation_id?: string; // Matches the 404 request
+  correlation_id?: string; // Matches the 404 request; absent on a report nobody asked for (v0.13.0)
   configuration: Record<string, Record<string, unknown>>; // One object per section
   metadata?: {
     last_modified?: string; // ISO 8601
     backup_count?: number;
     is_configured?: boolean;
+    catalog_version?: number; // v0.13.0: edition of config_catalog.json the firmware was built from
+    part?: number; // v0.13.0: position of this message when one answer is sent as several
+    parts?: number; // v0.13.0: number of messages in the answer
     [k: string]: unknown;
   };
+  error_code?: ConfigGetErrorCode | (string & {}); // v0.13.0: the request could not be answered (max 64 chars)
+  error_message?: string; // v0.13.0 (max 256 chars)
+}
+
+// ---------------------------------------------------------------------------
+// The settings catalogue (v0.13.0): the shape of config_catalog.json
+// ---------------------------------------------------------------------------
+
+export type ConfigRole = 'sensor' | 'gateway';
+export type ConfigSettingType = 'boolean' | 'integer' | 'number' | 'string' | 'enum';
+
+export interface ConfigSetting {
+  type: ConfigSettingType;
+  values?: readonly string[]; // enum: the words allowed
+  minimum?: number; // integer, number
+  maximum?: number;
+  min_bytes?: number; // string, in UTF-8 bytes
+  max_bytes?: number;
+  pattern?: string; // string: ^[A-Za-z0-9...]+$ or ...*$
+  unit?: string;
+  writable_since?: number; // first edition whose devices apply a change from the platform
+  access?: 'device'; // set at the board only
+  secret?: true; // reported as null (stored) or "" (none), never echoed
+  description: string;
+}
+
+export interface ConfigRule {
+  op: 'gte' | 'gt' | 'ne'; // a op b must hold
+  a: string;
+  b: string;
+}
+
+export interface ConfigSection {
+  title: string;
+  roles: readonly ConfigRole[]; // which device roles report the section
+  settings: Readonly<Record<string, ConfigSetting>>;
+  rules?: readonly ConfigRule[];
+}
+
+export interface ConfigCatalog {
+  catalog: 'alteriom-config';
+  catalog_version: number; // the edition
+  sections: Readonly<Record<string, ConfigSection>>;
 }
 
 export interface ConfigSetCommandMessage extends BaseEnvelope {
   message_type: 406;
   correlation_id?: string; // Echoed by the 403 response (1-128 chars)
   command: {
-    section?: string; // Default 'all'
-    config: Record<string, unknown>;
+    section?: string; // A section of config_catalog.json; a catalogue firmware refuses 'all' or none
+    config: Record<string, unknown>; // By setting name; all are applied or none
     validate_only?: boolean; // Default false
     create_backup?: boolean; // Default true
     [k: string]: unknown;

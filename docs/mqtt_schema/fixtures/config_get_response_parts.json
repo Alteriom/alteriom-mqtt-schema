@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "message_type": 405,
+  "device_id": "ALT-588C81A32BAC",
+  "device_type": "sensor",
+  "timestamp": "2026-12-29T22:30:05Z",
+  "firmware_version": "3.1.0",
+  "correlation_id": "cfg-get-9a",
+  "configuration": {
+    "logging": {
+      "level": "info",
+      "timestamps_enabled": true,
+      "module_filter": ""
+    }
+  },
+  "metadata": {
+    "catalog_version": 1,
+    "part": 2,
+    "parts": 2,
+    "is_configured": true
+  }
+}

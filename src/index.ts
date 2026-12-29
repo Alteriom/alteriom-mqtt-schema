@@ -7,3 +7,4 @@
 export * from './validators.js';
 export * from './types.js';
 export * from './topics.js';
+export * from './config.js';

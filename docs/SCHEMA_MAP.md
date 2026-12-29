@@ -85,6 +85,9 @@ Not JSON Schemas: data both sides of the wire read.
 |------|------|---------|
 | Topic contract | `schemas/topics.json` | Topic layouts, channels and the codes each channel carries; wrapped by `buildTopic`, `parseTopic`, `channelForCode`, `checkTopic` |
 | Claim code vectors | `schemas/provisioning/claim_code_vectors.json` | Test vectors for the device claim code |
+| Settings catalogue (v0.13.0+) | `schemas/config_catalog.json` | Every configuration section and setting carried by 403 to 406: type, limits, unit, changeable from which edition, set at the board only, secret; wrapped by `configCatalog`, `configSection`, `checkConfigChange` |
+| Settings catalogue shape (v0.13.0+) | `schemas/config_catalog.schema.json` | JSON Schema of the catalogue file itself (not a message; no code) |
+| Settings check cases (v0.13.0+) | `schemas/config_catalog_vectors.json` | Changes with the answer a device gives, for every implementation of the check |
 
 Commands sent to a device (400, 404, 406) use the envelope's `$defs/downlink_envelope`, where `firmware_version` is optional.
 

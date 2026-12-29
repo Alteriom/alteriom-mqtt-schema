@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "message_type": 403,
+  "device_id": "ALT-588C81A32BAC",
+  "device_type": "sensor",
+  "timestamp": "2026-12-29T22:31:01Z",
+  "firmware_version": "3.1.0",
+  "correlation_id": "cfg-set-7f3a",
+  "result": {
+    "status": "ok",
+    "section": "sensors",
+    "applied_config": {
+      "read_interval_ms": 15000,
+      "transmission_interval_ms": 120000
+    },
+    "requires_restart": false,
+    "backup_created": false
+  }
+}

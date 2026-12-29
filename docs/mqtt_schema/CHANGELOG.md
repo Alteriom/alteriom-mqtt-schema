@@ -1,5 +1,20 @@
 # MQTT Schema Artifacts Changelog
 
+## Unreleased (v0.13.0 - Settings Catalogue)
+
+### Added
+- `config_catalog.json`: the settings a device reports with 405 and accepts with 406. Edition 1 has 95 settings in 14 sections; 12 are changeable from the platform, 9 are set at the board only, 6 are secret. `config_catalog.schema.json` is the shape of that file, and `config_catalog_vectors.json` holds 56 changes with the answer a device gives.
+- `config_set_response.schema.json` (403): optional `result.rejected_config`, an object of setting name to reason code (`unknown_setting`, `not_writable`, `invalid_type`, `out_of_range`, `conflict`, `storage_failed`; an open string of `^[a-z0-9_]+$`, 32 at most).
+- `config_get_response.schema.json` (405): optional `metadata.catalog_version`, `metadata.part`, `metadata.parts` (integers, 1 or more), and optional `error_code` (64 at most) and `error_message` (256 at most) for a read that could not be answered.
+- `validation_rules.md`: "Configuration and the settings catalogue".
+- `mqtt_v1_bundle.json` lists `config_catalog.schema.json`.
+- Fixtures `config_get_response_unasked.json`, `config_get_response_parts.json`, `config_get_response_unreachable.json`, `config_set_command_catalog.json`, `config_set_response_applied.json`, `config_set_response_rejected.json`.
+
+### Changed
+- Text only. 405: a report may be sent unasked, without `correlation_id`. 403: `error_code` names `CONFIG_REFUSED`, `UNKNOWN_SECTION` and `SENSOR_UNREACHABLE`. 404 and 406: sections and settings are those of the catalogue. `command.schema.json` (400): the examples no longer show `set_interval` and `update_config`, since configuration is carried by 404 and 406; `command` stays a free string.
+
+**No breaking changes**: every added field is optional and no rule is tightened; the 57 fixtures of v0.12.1 validate unchanged. A payload that already carried one of the new field names with another type would stop validating; no known sender of 403 or 405 does.
+
 ## 2026-12-12 (v0.12.1 - Link Quality Percentage)
 
 0.12.0 was never published: its GitHub release was made before the version was set, and the repository's immutable releases keep that tag name used. 0.12.1 is the first release with this change; there is no other difference.

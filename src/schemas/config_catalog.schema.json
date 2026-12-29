@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.alteriom.io/mqtt/v1/config_catalog.schema.json",
+  "title": "Configuration settings catalogue v1",
+  "description": "The shape of config_catalog.json (v0.13.0+): the sections and settings a device reports with CONFIG_GET_RESPONSE (Type 405) and accepts with CONFIG_SET_COMMAND (Type 406). It describes a data file of this package, not a message, so unlike the message schemas it is closed: a misspelt key is an error.",
+  "type": "object",
+  "required": ["catalog", "catalog_version", "sections"],
+  "properties": {
+    "catalog": {
+      "const": "alteriom-config"
+    },
+    "catalog_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The edition. It rises by one each time settings become changeable or are added."
+    },
+    "sections": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {"$ref": "#/$defs/section"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "section": {
+      "type": "object",
+      "required": ["title", "roles", "settings"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 64},
+        "roles": {
+          "type": "array",
+          "description": "Which device roles report the section",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "enum": ["sensor", "gateway"]}
+        },
+        "settings": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {"$ref": "#/$defs/setting"}
+        },
+        "rules": {
+          "type": "array",
+          "description": "What must hold between two settings of the section: a op b",
+          "items": {
+            "type": "object",
+            "required": ["op", "a", "b"],
+            "properties": {
+              "op": {"type": "string", "enum": ["gte", "gt", "ne"]},
+              "a": {"$ref": "#/$defs/name"},
+              "b": {"$ref": "#/$defs/name"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "setting": {
+      "type": "object",
+      "required": ["type", "description"],
+      "properties": {
+        "type": {"type": "string", "enum": ["boolean", "integer", "number", "string", "enum"]},
+        "values": {
+          "type": "array",
+          "description": "For enum: the words allowed, sent as strings",
+          "minItems": 2,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/name"}
+        },
+        "minimum": {"type": "number"},
+        "maximum": {"type": "number"},
+        "min_bytes": {"type": "integer", "minimum": 0, "maximum": 255, "description": "Shortest value, in UTF-8 bytes"},
+        "max_bytes": {"type": "integer", "minimum": 1, "maximum": 255, "description": "Longest value, in UTF-8 bytes"},
+        "pattern": {
+          "type": "string",
+          "description": "Characters a value may hold: letters, digits and the ones listed after them, one or more (+) or none or more (*). No other form is allowed, so that every implementation can check it without a regular expression engine.",
+          "pattern": "^\\^\\[A-Za-z0-9[ _,.:@/-]*\\][+*]\\$$"
+        },
+        "unit": {"type": "string", "enum": ["ms", "s", "C", "%RH", "hPa", "dBm", "dB", "MHz", "kHz", "baud", "raw"]},
+        "writable_since": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The first edition in which a device applies a change sent by the platform. Absent: not changeable from the platform yet."
+        },
+        "access": {"type": "string", "enum": ["device"], "description": "Set at the board only, never from the platform"},
+        "secret": {"type": "boolean", "const": true, "description": "The value never leaves the board"},
+        "description": {"type": "string", "minLength": 1, "maxLength": 120}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "$comment": "values belongs to enum, and enum needs it",
+          "if": {"properties": {"type": {"const": "enum"}}},
+          "then": {"properties": {"values": true}, "required": ["values"]},
+          "else": {"properties": {"values": false}}
+        },
+        {
+          "$comment": "the byte limits and the pattern belong to string, and string needs max_bytes; only a string is secret",
+          "if": {"properties": {"type": {"const": "string"}}},
+          "then": {"properties": {"max_bytes": true}, "required": ["max_bytes"]},
+          "else": {"properties": {"min_bytes": false, "max_bytes": false, "pattern": false, "secret": false}}
+        },
+        {
+          "$comment": "limits belong to numbers, never one without the other, and a changeable number has them",
+          "if": {"properties": {"type": {"enum": ["integer", "number"]}}},
+          "then": {
+            "dependentRequired": {"minimum": ["maximum"], "maximum": ["minimum"], "writable_since": ["minimum", "maximum"]}
+          },
+          "else": {"properties": {"minimum": false, "maximum": false}}
+        },
+        {
+          "$comment": "a setting set at the board only is never changeable from the platform",
+          "dependentSchemas": {"access": {"properties": {"writable_since": false}}}
+        }
+      ]
+    }
+  }
+}

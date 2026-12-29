@@ -10,6 +10,7 @@
     "command": "command.schema.json",
     "command_response": "command_response.schema.json",
     "compressed_envelope": "compressed_envelope.schema.json",
+    "config_catalog": "config_catalog.schema.json",
     "config_get_request": "config_get_request.schema.json",
     "config_get_response": "config_get_response.schema.json",
     "config_set_command": "config_set_command.schema.json",

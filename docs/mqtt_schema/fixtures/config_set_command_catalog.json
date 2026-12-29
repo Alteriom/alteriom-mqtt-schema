@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "message_type": 406,
+  "device_id": "ALT-588C81A32BAC",
+  "device_type": "sensor",
+  "timestamp": "2026-12-29T22:31:00Z",
+  "correlation_id": "cfg-set-7f3a",
+  "command": {
+    "section": "sensors",
+    "config": {
+      "read_interval_ms": 15000,
+      "transmission_interval_ms": 120000
+    },
+    "validate_only": false,
+    "create_backup": false
+  }
+}

@@ -27,11 +27,11 @@
           "minLength": 1,
           "maxLength": 64,
           "default": "all",
-          "description": "Configuration section to change (e.g., 'network', 'sensor', 'mqtt', or 'all')"
+          "description": "Configuration section to change, by its name in config_catalog.json. A catalogue firmware takes one section per command and refuses 'all' or a missing section with UNKNOWN_SECTION."
         },
         "config": {
           "type": "object",
-          "description": "Configuration values to apply",
+          "description": "Configuration values to apply, by their setting names in that section of config_catalog.json. All are applied or none.",
           "additionalProperties": true
         },
         "validate_only": {

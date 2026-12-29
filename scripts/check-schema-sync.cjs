@@ -31,7 +31,13 @@ function readJson(p){
 }
 
 // Contract data that is not a JSON Schema but must stay in sync like one.
-const CONTRACT_DATA_FILES = new Set(['mqtt_v1_bundle.json', 'topics.json', 'claim_code_vectors.json']);
+const CONTRACT_DATA_FILES = new Set([
+  'mqtt_v1_bundle.json',
+  'topics.json',
+  'claim_code_vectors.json',
+  'config_catalog.json',
+  'config_catalog_vectors.json'
+]);
 
 // Recursively collect expected schema JSON files (explicit pattern: *.schema.json + contract data files)
 function* walkJsonFiles(dir, relativeDir = '') {

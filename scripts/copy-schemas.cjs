@@ -2,6 +2,7 @@
 /* Copies schema JSON + integrity manifest from firmware docs into the package local schemas/ dir */
 const fs = require('fs');
 const path = require('path');
+const { withoutAnnotations } = require('./schema-annotations.cjs');
 
 const srcDir = path.resolve(__dirname, '../docs/mqtt_schema');
 // Place schemas inside src/schemas so that compiled code referencing ../schemas works after build (dist/cjs and dist/esm retain relative up-one-level path to schemas copied into package root at publish time).
@@ -63,13 +64,23 @@ const copyList = [
   'compressed_envelope.schema.json', // v0.7.3
   'mqtt_v1_bundle.json',
   'topics.json',                     // v0.11.0 - topic contract
+  'config_catalog.json',             // v0.13.0 - settings catalogue for codes 403 to 406
+  'config_catalog.schema.json',      // v0.13.0 - the catalogue's own shape, shipped but not embedded
+  'config_catalog_vectors.json',     // v0.13.0 - check cases, shipped but not embedded
   'validation_rules.md',
   'ota/ota-manifest.schema.json',
   'provisioning/claim_code_vectors.json' // v0.11.0 - test vectors, shipped but not embedded
 ];
 
 // Shipped as files only: not compiled into schema_data.ts, to keep the bundles small.
-const notEmbedded = new Set(['provisioning/claim_code_vectors.json']);
+// So is what no module of src/ imports: the bundle index and the OTA manifest schema.
+const notEmbedded = new Set([
+  'provisioning/claim_code_vectors.json',
+  'config_catalog.schema.json',
+  'config_catalog_vectors.json',
+  'mqtt_v1_bundle.json',
+  'ota/ota-manifest.schema.json'
+]);
 
 // Also copy types.ts into src/generated directory for isolated build (avoids external path at runtime)
 const typesSource = path.join(srcDir, 'types.ts');
@@ -149,7 +160,11 @@ for (const file of jsonSchemaFiles) {
   const varName = file.replace(/[-.\/]/g,'_').replace(/_schema_json$/,'_schema').replace(/\.json$/,'');
   const data = readJsonIfExists(file);
   if (data) {
-    schemaTs += `export const ${varName} = ${JSON.stringify(data, null, 2)} as const;\n`;
+    // One line each, and a schema without its descriptions: the compiled modules carry
+    // this text twice (CJS and ESM), and a validator reads neither. Contract data
+    // (topics.json, config_catalog.json) is embedded whole.
+    const embedded = file.endsWith('.schema.json') ? withoutAnnotations(data) : data;
+    schemaTs += `export const ${varName} = ${JSON.stringify(embedded)} as const;\n`;
   }
 }
 fs.writeFileSync(schemaDataPath, schemaTs);

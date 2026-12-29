@@ -192,4 +192,41 @@ describe('Dual Build Integration', () => {
       expect(types.LEGACY_CODE_MAP[301]).toBe(306);
     });
   });
+
+  // v0.13.0: the settings catalogue and its check, from the index and from ./config.
+  describe('Settings catalogue export', () => {
+    it('gives the same catalogue and the same answers from both builds', async () => {
+      const cjs = await import('../../dist/cjs/config.js');
+      const esm = await import('../../dist/esm/config.js');
+      const cjsIndex = await import('../../dist/cjs/index.js');
+      const esmIndex = await import('../../dist/esm/index.js');
+
+      expect(Object.keys(cjs.configCatalog.sections)).toHaveLength(14);
+      expect(esm.configCatalog).toEqual(cjs.configCatalog);
+      expect(typeof cjsIndex.checkConfigChange).toBe('function');
+      expect(typeof esmIndex.configSection).toBe('function');
+
+      const change = { read_interval_ms: 500, transmission_interval_ms: 60000 };
+      const options = { catalogVersion: 1, role: 'sensor' as const };
+      const refused = {
+        ok: false,
+        errorCode: 'CONFIG_REFUSED',
+        rejected: { read_interval_ms: 'out_of_range' },
+      };
+      expect(cjs.checkConfigChange('sensors', change, options)).toEqual(refused);
+      expect(esm.checkConfigChange('sensors', change, options)).toEqual(refused);
+    });
+
+    it('is declared everywhere a new entry point must be', async () => {
+      const { readFileSync } = await import('node:fs');
+      const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+      expect(manifest.exports['./config']).toEqual({
+        types: './dist/cjs/config.d.ts',
+        require: './dist/cjs/config.js',
+        import: './dist/esm/config.js',
+      });
+      expect(manifest.typesVersions['*'].config).toEqual(['dist/cjs/config.d.ts']);
+      expect(manifest.files).toContain('dist/cjs/config.d.ts');
+    });
+  });
 });
