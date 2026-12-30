@@ -1,6 +1,6 @@
 # MQTT Schema Artifacts Changelog
 
-## Unreleased (v0.13.0 - Settings Catalogue)
+## 2026-12-29 (v0.13.0 - Settings Catalogue)
 
 ### Added
 - `config_catalog.json`: the settings a device reports with 405 and accepts with 406. Edition 1 has 95 settings in 14 sections; 12 are changeable from the platform, 9 are set at the board only, 6 are secret. `config_catalog.schema.json` is the shape of that file, and `config_catalog_vectors.json` holds 56 changes with the answer a device gives.

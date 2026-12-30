@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-29
+
 ### Added
 - The settings catalogue: `schemas/config_catalog.json` lists every configuration section and setting carried by codes 403 to 406 (95 settings in 14 sections), with type, limits, unit, the edition from which the platform may change it, what is set at the board only and what is secret. `configCatalog`, `configSection`, `checkConfigChange` and `isConfigSettingWritable` wrap it, also from `@alteriom/mqtt-schema/config`. `schemas/config_catalog.schema.json` describes the file, and `schemas/config_catalog_vectors.json` gives check cases for the firmware and the backend to prove their own checks against.
 - `configSetResponse` (403): optional `result.rejected_config`, the reason each refused setting was refused. Types `ConfigRejectReason`, `ConfigSetErrorCode`.
